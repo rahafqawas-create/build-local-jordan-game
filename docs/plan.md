@@ -2,42 +2,129 @@
 
 After `docs/spec.md` passes `spec-review`, use `sprint-plan` with **Prompt 2A** from `docs/prompts.md` in Replit Plan Mode to propose the plan. After team approval, use **Prompt 2B** in Build Mode to save only the plan.
 
+**Status:** Draft v0.1 — proposed for team review; no implementation authorization. All checkboxes are unchecked. This is planning work, not a report of completed tasks.
+
+**Basis:** Existing customized `docs/plan.md` template, `Jordan_Game_Master_Handoff.md`, and `docs/spec.md` Draft v0.1 (including Arabic RTL, mobile landscape, WASD/mouse/Space/Shift/E). The specification still requires team approval and reconciliation with the original specification template. The current full repository and customized skills have not been independently inspected for this draft.
+
 ## Micro-Task Rules
 - **One task = one small, visible change** you can test in Replit Preview in **1 to 2 minutes**.
 - If a task uses the word **"and"** twice, split it into two tasks.
 - Build **one checkbox at a time** using the `one-task` skill.
 - After each task passes on desktop + phone width, **keep that working Replit Checkpoint** before starting the next one.
 - After every **2–3 tasks** (and at the end of every milestone), run the **`review-and-improve`** skill and log findings in `docs/review-log.md`.
+- Prefer local Codex-assisted inspection, asset preparation and approved local tests before spending Replit Agent credits. Keep the existing Prompt 0/1/2/3 approval workflow; any local equivalent of a Replit-specific step must be agreed explicitly. Local checks do not replace real-device, two-client, Preview, live-link or required checkpoint checks.
+- Use **Prompt 3A** for exactly one approved implementation task. Load only relevant skills, spec/plan sections and files. Reuse systems, keep assets lightweight, and stop after the task's checks. If a task cannot be verified quickly, split it before implementation. A 1–2 minute test is not a 1–2 minute development estimate.
+- Do not mark a task complete until its acceptance test has actually passed; report pending manual checks honestly. Preserve existing security, testing and rollback procedures. After two unsuccessful targeted fixes, stop and follow the kit's debugging/rollback instructions.
+- One teammate operates Replit Agent or edits a shared implementation area at a time; coordinate credits, use GitHub as the committed source of truth, review diffs and synchronize approved changes. Do not overwrite another teammate's work.
+
+### Approval and scope before implementation
+
+- Confirm the specification against the actual template and run `spec-review`; resolve blocking product decisions with both teammates. Keep unconfirmed details Pending. In particular, the single-supermarket baseline versus the proposed multi-store Souq challenge is not resolved in the supplied draft. Do not implement store-specific logic until approved.
+- Confirm the architecture below, hosting feasibility, and the task sequence against the current `AGENTS.md`, `replit.md`, `docs/prompts.md`, `sprint-plan` and `one-task` skills. Verify Prompt 0 status for the imported project. Obtain team approval of this plan through the existing Prompt 2A/2B workflow before implementation.
+- **Priority:** P0 Must Have first; P1 Should Have only after stable P0; P2 Could Have / Extra Time parked unless separately approved and scheduled. Any reduction of P0 requires team approval; a prototype alone is not a finished MVP.
+- **Timing:** The milestone day ranges below are retained from the template as reference targets, not a new schedule. Rebaseline against actual available workdays as of Dec 31, 2026, after the first technical spike. Jan 9 freeze and Jan 11 submission are kit targets, not independently verified competition deadlines. Confirm dates, tester requirements and deployment budget with the lead. Protect the final testing and submission window; do not promise that every P0 task fits before measuring effort.
+
+### Technical direction — proposal for approval
+
+| Component | Decision / status |
+| --- | --- |
+| Browser frontend | **Confirmed:** Babylon.js, HTML, CSS, JavaScript; first-person, mobile landscape, desktop keyboard/mouse, Arabic RTL text. |
+| Backend | **Proposed:** Node.js + Express, simple same-origin frontend/API where practical. Confirm current project runtime and hosting before choosing. |
+| Real-time transport | **Proposed:** Socket.IO; compare with a minimal WebSocket alternative only if a real constraint arises. Verify hosting, independent clients and reconnect behavior. |
+| Persistence | **Preferred candidate:** Replit PostgreSQL; verify actual availability and cost. Database-backed accounts, appearance, integer-fils balance and approved progress are mandatory. No localStorage substitute. |
+| Authentication | **Proposed:** server-side authentication, approved password hashing and protected sessions; exact library/session mechanism Pending. Reject unauthorized and cross-account actions. |
+| State boundaries | Client renders and collects input; server validates identity, multiplayer actions, challenge results, purchases and rewards. Transient presence/movement/animations must not cause per-frame database writes. |
+| Data model (conceptual) | Private account identity, player profile/appearance, balance and approved progress; durable reward-claim identity or equivalent duplicate-prevention mechanism. Exact schema, constraints and session storage Pending architecture approval. |
+| Assets / gameplay | GLB/glTF candidate format, tested compatible rigs, simple Babylon.js collision/gravity, reusable low-poly assets, content/config separate from logic. No advanced physics or unapproved dependencies. |
+| Deployment | Replit intended; verify public HTTPS, persistent database, real-time transport, costs and reconnect behavior. No paid purchase/deploy without approval. |
+
+### Ownership and parallel preparation
+
+**T = technical implementation teammate; R = Raneem (game design/assets); Both = joint review or QA.** Dependencies refer to task IDs; all implementation tasks also depend on plan approval. Asset preparation can run in parallel locally; R supplies approved map references, assets and permission/license information, actual menus/products/prices, dialogues/audio, and UI content before their integration tasks. T owns integration, GitHub synchronization, technical checks and Replit Agent execution. Agree file ownership before editing; keep the checklist below as the single task tracker.
 
 ---
 
 ## Milestone 1: Working Core Skeleton (Target: Days 3–6)
 *Goal: An ugly-but-working version of the #1 user action or core game loop runs cleanly in Replit Preview.*
 
-- [ ] Task 1.1: ... *(Test: ...)*
-- [ ] Task 1.2: ... *(Test: ...)*
-- [ ] Task 1.3: ... *(Test: ...)*
-- [ ] Task 1.4: ... *(Test: ...)*
-- [ ] **Review Gate 1:** Run `review-and-improve`, log issues in `docs/review-log.md`, and fix any broken blockers before Milestone 2.
+Use temporary primitives and test data, not final map art. Temporary multiplayer identities and simulated challenge feedback are prototype-only, not final accounts or authoritative currency.
+
+- [ ] Task 1.1: Initialize the approved Babylon.js browser scene, canvas, camera, light and render loop. **Owner:** T. **Depends:** approval gates. *(Test: placeholder ground/cube renders on desktop and phone without blocking console errors.)*
+- [ ] Task 1.2: Build a compact graybox street, room, doorway, obstacle and placeholder spawn. **Owner:** T; R supplies rough layout. **Depends:** 1.1. *(Test: the graybox is visible with clearly identified spawn and test locations.)*
+- [ ] Task 1.3: Implement first-person keyboard movement and mouse look. **Owner:** T. **Depends:** 1.2. *(Test: WASD moves in the expected directions; mouse looks horizontally/vertically.)*
+- [ ] Task 1.4: Add unlimited Shift running. **Owner:** T. **Depends:** 1.3. *(Test: holding Shift increases movement speed; releasing restores walking; no stamina limit.)*
+- [ ] Task 1.5: Add grounded Space jump with gravity and landing. **Owner:** T. **Depends:** 1.3. *(Test: repeated Space in midair cannot double-jump; character lands.)*
+- [ ] Task 1.6: Enable solid world collisions and map boundaries. **Owner:** T. **Depends:** 1.2, 1.5. *(Test: wall/obstacle/boundary cannot be crossed; valid doorway remains passable.)*
+- [ ] Task 1.7: Add landscape mobile input with left virtual joystick and touch look. **Owner:** T; R reviews layout. **Depends:** 1.3. *(Test: on a real phone move and look simultaneously; no stuck input after release.)*
+- [ ] Task 1.8: Connect mobile run, jump and interaction input to shared gameplay actions. **Owner:** T. **Depends:** 1.4–1.7. *(Test: right-side controls generate the intended actions while moving/looking; interaction is verified fully in 1.13.)*
+- [ ] Task 1.9: Import one permitted dressed rigged avatar with compatible animations. **Owner:** T + R. **Depends:** 1.1; approved test asset. *(Test: actual model loads; idle/walk/run/jump clips play and transition without visible rig failure; identify sitting clip availability.)*
+- [ ] Task 1.10: Spike the approved real-time server connection and basic presence with temporary identities. **Owner:** T. **Depends:** 1.1; architecture approval. *(Test: two independent clients connect, join and leave; stale presence clears; no duplicate presence on reconnect. Confirm intended hosting supports the transport before proceeding.)*
+- [ ] Task 1.11: Synchronize remote avatar position, orientation and username. **Owner:** T. **Depends:** 1.3, 1.9, 1.10. *(Test: two clients see each other move/turn; players pass through each other without blocking.)*
+- [ ] Task 1.12: Synchronize idle/walk/run/jump animation states. **Owner:** T. **Depends:** 1.4, 1.5, 1.9, 1.11. *(Test: other client sees each relevant state change; record visible jitter and responsiveness.)*
+- [ ] Task 1.13: Implement reusable in-reach look/raycast interaction with E and mobile action. **Owner:** T. **Depends:** 1.6, 1.8. *(Test: one placeholder target responds once within reach; out-of-reach target does not.)*
+- [ ] Task 1.14: Prototype a product-list presentation and independent challenge start. **Owner:** T + R. **Depends:** 1.13; team-approved prototype-only list/flow. *(Test: two clients can start separate placeholder rounds; one does not change the other's list.)*
+- [ ] Task 1.15: Add temporary basket collection using reusable interaction. **Owner:** T. **Depends:** 1.14. *(Test: select a placeholder product; it appears in the current player's temporary basket only.)*
+- [ ] Task 1.16: Add prototype result feedback and round reset. **Owner:** T + R. **Depends:** 1.15; approved prototype outcome rules. *(Test: correct/incorrect example rounds produce expected feedback; replay clears basket; no permanent inventory or real balance update.)*
+- [ ] **Review Gate 1:** Run `review-and-improve`, log issues in `docs/review-log.md`, and fix any broken blockers before Milestone 2. Verify a complete graybox loop, real-phone input, two-client presence/motion/animation, collision, and independent placeholder rounds. Record measured loading/FPS/network observations and agree realistic targets/capacity with the team. Rebaseline remaining scope and time; obtain approval for any changes. **Owner:** Both.
 
 ---
 
 ## Milestone 2: Real Usage, Polish & Live Link (Target: Days 7–9)
 *Goal: Real data/persistence (if in spec), mobile + Arabic/RTL polish, and published public Replit URL ready for real testers.*
 
-- [ ] Task 2.1: ... *(Test: ...)*
-- [ ] Task 2.2: ... *(Test: ...)*
-- [ ] Task 2.3: ... *(Test: ...)*
-- [ ] Task 2.4: ... *(Test: ...)*
-- [ ] **Review Gate 2:** Run `launch` + `review-and-improve`, publish live on Replit, test on a real phone in incognito mode, and share with first real testers (`docs/validation.md`).
+P0 only. Content tasks are blocked until their specific choices, actual data/assets and permissions are approved. Keep temporary geometry until approved replacements pass the same gameplay tests.
+
+- [ ] Task 2.1: Establish approved database connection and minimal persistent account/profile storage. **Owner:** T. **Depends:** Gate 1; approved schema and environment. *(Test: test record survives a restart; database credentials remain server-only.)*
+- [ ] Task 2.2: Implement secure registration (email, username, password). **Owner:** T. **Depends:** 2.1. *(Test: valid fake account registers; invalid/duplicate input is rejected; stored password is hashed.)*
+- [ ] Task 2.3: Implement login and protected session handling. **Owner:** T. **Depends:** 2.2. *(Test: correct login succeeds; wrong password and unauthorized requests fail safely.)*
+- [ ] Task 2.4: Implement logout/session invalidation. **Owner:** T. **Depends:** 2.3. *(Test: logout prevents subsequent protected access with the invalidated session.)*
+- [ ] Task 2.5: Bind multiplayer connections and reconnects to authenticated player identity. **Owner:** T. **Depends:** 1.10–1.12, 2.3, 2.4. *(Test: two real test accounts connect; invalid session fails; reconnect avoids duplicate presence; logout removes access.)*
+- [ ] Task 2.6: Implement server-authoritative persistent integer-fils balance. **Owner:** T. **Depends:** 2.1, 2.3; approved starting JD. *(Test: same account restores correct balance on another device; direct unauthorized balance changes fail.)*
+- [ ] Task 2.7: Implement validated reward claim with duplicate prevention. **Owner:** T. **Depends:** 2.6; approved reward rules. *(Test: eligible server-validated test completion credits once; forged and duplicate claims are rejected.)*
+- [ ] Task 2.8: Implement validated purchase transaction using authoritative prices. **Owner:** T. **Depends:** 2.6; approved pricing data. *(Test: valid purchase debits exact fils; insufficient funds, invalid item and client price tampering fail.)*
+- [ ] Task 2.9: Add fully dressed male/female avatar selection for onboarding. **Owner:** T + R. **Depends:** 1.9, 2.3; approved compatible assets/defaults. *(Test: choose either preset; no undressed appearance; first-time selection enters world.)*
+- [ ] Task 2.10: Save and restore avatar choice. **Owner:** T. **Depends:** 2.1, 2.9. *(Test: re-login on another device restores appearance and skips repeated onboarding.)*
+- [ ] Task 2.11: Integrate agreed wardrobe variants using compatible reusable assets. **Owner:** T + R. **Depends:** 2.9, 2.10; approved colors/rig/permissions. *(Test: each approved hoodie/jeans/sneakers/hijab/shemagh option fits, animates and restores; split by garment if needed. Any scope reduction requires approval.)*
+- [ ] Task 2.12: Integrate compact approved Downtown map and Roman Theater spawn. **Owner:** T + R. **Depends:** 1.6; approved map references/scale/boundaries. *(Test: recognizable landmark, safe spawn, navigable streets, no blocked exits or wall penetration.)*
+- [ ] Task 2.13: Integrate approved required venue shells/interiors with usable entrances. **Owner:** T + R. **Depends:** 2.12; venue and permission decisions. *(Test: required venues can be entered; decorative buildings need no interior; collisions and mobile load remain acceptable. Split per venue as needed.)*
+- [ ] Task 2.14: Add reusable stationary NPC interaction with player-specific predefined choices. **Owner:** T + R. **Depends:** 1.13, 2.5, 2.13; approved dialogue data. *(Test: two players interact with the same NPC independently; choices do not overwrite each other.)*
+- [ ] Task 2.15: Integrate approved memory-challenge venue and product assets/data. **Owner:** T + R. **Depends:** 1.14–1.16, 2.13; final supermarket/Souq decision and product list. *(Test: required products are recognizable and selectable at their correct approved locations; content is separate from logic.)*
+- [ ] Task 2.16: Apply approved memory-challenge list, timing and completion rules. **Owner:** T + R. **Depends:** 2.15; counts, distribution, timer and scoring decisions. *(Test: correct, wrong and incomplete/timeout rounds produce approved outcomes; independent replay works. Split timing and result logic if needed.)*
+- [ ] Task 2.17: Connect memory challenge to validated server reward claims. **Owner:** T. **Depends:** 2.7, 2.16. *(Test: eligible result credits correct balance once; forged/duplicate/ineligible claim fails; two independent players do not interfere.)*
+- [ ] Task 2.18: Add Hashem menu selection through NPC dialogue. **Owner:** T + R. **Depends:** 2.14; authorized references, actual menu and prices. *(Test: correct approved Arabic items and virtual JD prices appear; select food/drink.)*
+- [ ] Task 2.19: Connect Hashem checkout and purchase confirmation. **Owner:** T. **Depends:** 2.8, 2.18; approved purchase presentation. *(Test: valid order debits balance exactly; invalid/unaffordable order is rejected; correct confirmation appears.)*
+- [ ] Task 2.20: Add reusable seating with sitting animation. **Owner:** T + R. **Depends:** 1.9, 1.12, 1.13, 2.13; compatible sit clip and table placement. *(Test: two clients can sit at the same table as approved; other player sees sitting; both can resume exploration.)*
+- [ ] Task 2.21: Connect permitted prerecorded NPC voice replies. **Owner:** T + R. **Depends:** 2.14, 2.18; approved scripts/recordings. *(Test: correct reply plays for initiating player; simultaneous dialogues do not leak into each other.)*
+- [ ] Task 2.22: Add approved ambience, footsteps and interaction feedback sounds. **Owner:** T + R. **Depends:** 1.4, 2.17, 2.19, 2.21; licensed clips. *(Test: mobile user gesture enables audio; sounds follow approved events and location where practical; no background music. Split by sound category if needed.)*
+- [ ] Task 2.23: Add Arabic RTL account screens and HUD (balance, gameplay controls). **Owner:** T + R. **Depends:** 2.3, 2.6, 2.9, 2.17. *(Test: Arabic text is readable on landscape phone and desktop; controls are not mirrored; balance updates correctly. Split account UI/HUD if needed.)*
+- [ ] Task 2.24: Add Settings with mute/volume and logout controls. **Owner:** T + R. **Depends:** 2.4, 2.22, 2.23. *(Test: mute/volume affects audio; logout securely returns to login.)*
+- [ ] Task 2.25: Verify the full P0 flow against approved spec, `CHECKS.md` and security requirements on real devices. **Owner:** Both. **Depends:** 2.1–2.24. *(Test: register, select avatar, explore, see another player, play challenge, buy at Hashem, sit, log out, restore account on another device; record actual results and performance.)*
+- [ ] **Review Gate 2:** Run `launch` + `review-and-improve`, publish live on Replit, test on a real phone in incognito mode, and share with first real testers (`docs/validation.md`). **Owner:** T (approved deployment), Both (QA/validation). **Depends:** 2.25 and verified P0/security, approved hosting/cost and publication consent. Test public URL on independent phone and desktop clients, not only editor Preview. Recruit actual players, record anonymous feedback and separate pre-build survey results from gameplay validation. No private contact details in the repository.
 
 ---
 
 ## Milestone 3: User Feedback Improvements & Submission (Target: Days 10–13)
 *Goal: Fix the top 2–3 real friction points from user testing, freeze new features by Jan 9, pass `ship-check`, and record the 2-minute demo video.*
 
-- [ ] Task 3.1: *(Added from `docs/validation.md` & `docs/review-log.md` after real user testing)*
-- [ ] Task 3.2: *(Added from `docs/validation.md` & `docs/review-log.md` after real user testing)*
-- [ ] Task 3.3: Run full `ship-check` (`CHECKS.md` + `docs/security.md`) and verify published URL on mobile.
-- [ ] Task 3.4: Run `demo-pitch` to script and record the 2-minute submission video (under 2:00).
-- [ ] **Submission Gate (Jan 11):** Submit live Replit link + 2-minute video early!
+- [ ] Task 3.1: *(Added from `docs/validation.md` & `docs/review-log.md` after real user testing)* Fix the highest-priority verified friction point. **Owner:** T; R reviews. **Depends:** Gate 2. *(Test: reproduce actual issue before fix; verify resolution and affected core flow afterward.)*
+- [ ] Task 3.2: *(Added from `docs/validation.md` & `docs/review-log.md` after real user testing)* Fix the next highest-priority issue. **Owner:** T; R reviews. **Depends:** 3.1. *(Test: define from evidence, then retest; add a separate micro-task for a third issue if justified.)*
+- [ ] Task 3.3: Run full `ship-check` (`CHECKS.md` + `docs/security.md`) and verify published URL on mobile. **Owner:** Both. **Depends:** 3.1, 3.2; any approved optional work finished or removed before freeze. *(Test: run applicable automated checks including `check.sh` where available, manual real-device/multiplayer/security checks, confirm final approved public build and link. No unresolved release blockers.)*
+- [ ] Task 3.4: Run `demo-pitch` to script and record the 2-minute submission video (under 2:00). **Owner:** Both. **Depends:** 3.3. *(Test: video shows actual working features, is under 2 minutes, and link is accessible under confirmed submission rules.)*
+- [ ] **Submission Gate (Jan 11):** Submit live Replit link + 2-minute video early! **Owner:** Both; T coordinates submission. **Depends:** 3.3, 3.4; confirm official deadline and requirements with lead. *(Test: correct links submitted and receipt/confirmation verified.)*
+
+### Conditional P1 / P2 work (not scheduled or authorized)
+
+Only after P0 is stable, real-user blockers are fixed, and the team confirms capacity before the freeze may any optional feature be turned into numbered micro-tasks with dependencies and acceptance tests in this same plan. Do not implement this backlog as one task. Preserve time for Task 3.3 and submission. If capacity is insufficient, leave all optional work deferred.
+
+| Priority | Candidate | Preconditions and acceptance direction |
+| --- | --- | --- |
+| P1 first | Café multiplayer card game | Approve café, exact rules/player count/start/leave/rewards first. Split into table/session, host readiness, 2D view, server-valid turns/result, disconnect/return and reward verification. Two or approved number of independent clients complete valid game. |
+| P1 next | Quick Chat | Approve predefined Jordanian phrases; validate send/receive with two clients, no unrestricted chat. |
+| P1 next | Additional vegetable/fruit shops | Approved venues/menu/prices; reuse NPC/purchase system; no permanent inventory. |
+| P1 next | Tourism passport | Approved stamp conditions and persistence; verify eligible stamp and restore. |
+| P1 next | Expanded customization / visual polish | Approved compatible assets; retain performance and prior saved appearance behavior. |
+| P2 | Cable car, photography, proximity usernames, café ordering, additional venues/mini-games, optional clothing, email verification/recovery | Parked. No third mini-game until first two are secure. Separate approval and criteria required. |
+
+### Review reminder
+
+This draft preserves the supplied three milestone headings, micro-task rules, review gates and submission gate. Proposed tasks, ownership, dependencies and architecture candidates are subject to team approval. The task count is not a promise of feasibility within the original day ranges; split or rebaseline based on actual measurements and remaining time. Do not mark any task as done or start gameplay implementation from this draft. Use the approved specification and current repository instructions as the authoritative requirements once verified.
