@@ -41,3 +41,40 @@ Every check is **PASS** or **FAIL**. All PASS = Green (safe to publish and share
 - `docs/validation.md` has real user testing entries and honest feedback captured.
 - `docs/review-log.md` has zero open **"Must Fix Now (Broken)"** items.
 - The **2-minute demo video** is recorded, under 2:00, clearly shows the working live app/game, and has clear audio.
+
+## 7. Game scenarios
+
+During development mark unimplemented or untested work Pending. Use N/A only for explicit spec exclusions and cite the exclusion. Record PASS or FAIL from observed tests. At ship-check report every line using the existing binary gate. Missing required evidence fails readiness. For excluded options verify absence against the spec. Automated kit checks alone cannot establish gameplay readiness.
+
+### 7.1 3D rendering
+- Spawn facing the recognizable Roman Theater. Check world geometry, models and textures for missing files or load errors.
+
+### 7.2 Player movement
+- Walk, run continuously without stamina loss, jump once, reject midair jumps, land and jump again.
+
+### 7.3 Animations
+- Watch another dressed player idle, walk, run, jump and sit. Check smooth transitions, clothing fit and stationary employee animations.
+
+### 7.4 Camera controls
+- Look up, down and around in first person with mouse and touch. Move, look and act simultaneously on a phone. Check for stuck controls after menus and fixed control positions in RTL.
+
+### 7.5 Multiplayer and synchronization
+- Join with two independent clients. Compare usernames, positions, facing and actions. Leave and reconnect without stale or duplicate players.
+- If approved for this release, test cafe host start, participant count, valid turns, synchronized result, single reward, disconnect and return from the 2D table.
+
+### 7.6 Collision detection
+- Test solid walls, furniture, stairs, door openings and map boundaries. Players can pass through each other.
+
+### 7.7 Saved progress
+- Register, choose an avatar, log out in Settings and verify protected access ends. Log in on another device and verify avatar, balance and approved progress.
+- Verify server prices and rewards in integer fils. Reject forged prices, insufficient funds and repeated reward claims, including concurrent retries.
+
+### 7.8 NPC interactions and challenges
+- At Hashem, verify menu options, employee responses, food and drink orders, confirmed payment and shared seating. Two players can converse independently without hearing each other's dialogue.
+- In the supermarket, test separate baskets, correct, wrong and missing items, feedback, eligible rewards, replay and return to exploration with no retained basket.
+
+### 7.9 Audio
+- After a user gesture check permitted voices, shop calls, ambience, walking and running footsteps, collection and payment feedback, mute and volume. Verify no background music.
+
+### 7.10 Performance
+- Record device, browser, load time, frame rate and stalls on real mobile and desktop hardware during exploration and multiplayer. Agree on targets after initial measurements and verify smooth play without significant lag, freezing or crashes.

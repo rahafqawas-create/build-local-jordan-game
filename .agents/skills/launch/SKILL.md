@@ -1,6 +1,6 @@
 ---
 name: launch
-description: Make the published Replit link look real, polished, and trustworthy on WhatsApp, LinkedIn, and mobile browsers: page title, meta description, Open Graph share preview, favicon, language/dir attributes, and friendly 404/error state. Use before first public user testing and before final submission.
+description: "Make the published Replit link look real, polished, and trustworthy on WhatsApp, LinkedIn, and mobile browsers: page title, meta description, Open Graph share preview, favicon, language/dir attributes, and friendly 404/error state. Use before first public user testing and before final submission."
 ---
 
 # Launch (Pre-Publish Polish for Replit & WhatsApp Sharing)

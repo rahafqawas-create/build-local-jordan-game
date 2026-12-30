@@ -57,8 +57,8 @@ Wait for us to pick one before drafting docs/spec.md.
 *(Skip this prompt if you are NOT building a game.)*
 ```text
 Use the game-design skill together with our answers above. Do not write any code yet.
-Design a simple, replayable 60-second Jordanian browser game that works great on phones (touch + keyboard), has an instant restart, and includes a WhatsApp-shareable score card.
-Keep it buildable in 2 weeks on Replit without heavy 3D engines or user logins.
+Plan mobile-first, first-person exploration of compact Downtown Amman from the Roman Theater. Support Babylon.js, accounts, simple real-time multiplayer, simultaneous touch and desktop keyboard/mouse.
+Describe a replayable supermarket challenge and Hashem visit, then return to free exploration. Avoid fixed whole-game timers, forced restarts and score sharing. Flag open decisions and feasibility risks.
 Wait for our approval before updating docs/spec.md.
 ```
 
@@ -130,7 +130,7 @@ Build ONLY the next unticked task in docs/plan.md (Task [NUMBER]).
 Before editing any file, tell us in 1 sentence which files you will change and why.
 Follow the design, responsive, and frontend skills (and rtl skill if our spec is Arabic/bilingual).
 When done:
-1. Tick that task in docs/plan.md.
+1. Report actual results. Tick only that task in docs/plan.md after all required checks pass. Leave it unchecked if Ready to Test or blocked.
 2. Tell us what changed in 2 plain sentences.
 3. Give us a 30-second test checklist (exact clicks/taps in Replit Preview at laptop and phone width).
 4. Stop and do NOT start the next task.

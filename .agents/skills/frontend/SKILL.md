@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Build or change what the user sees and clicks: pages, forms, buttons, lists, and interactive states. Use for any UI task in app/ or a Replit frontend folder.
+description: "Build or change what the user sees and clicks: pages, forms, buttons, lists, and interactive states. Use for any UI task in app/ or a Replit frontend folder."
 ---
 
 # Frontend

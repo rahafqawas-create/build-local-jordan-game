@@ -1,6 +1,6 @@
 ---
 name: backend
-description: Anything that runs on a Replit server: saving shared data, simple auth/PIN checks, calling external APIs or AI models with secret keys, or webhooks. Use only when docs/spec.md explicitly requires a server.
+description: "Anything that runs on a Replit server: saving shared data, simple auth/PIN checks, calling external APIs or AI models with secret keys, or webhooks. Use only when docs/spec.md explicitly requires a server."
 ---
 
 # Backend (Replit Server Safety Rules)
@@ -28,3 +28,8 @@ Only add a backend if Section 4 of `docs/spec.md` explicitly requires shared sav
 1. Test the route with bad/empty input and confirm it returns a clean plain error (not a 500 crash).
 2. Test protected actions without authorization and confirm they are refused.
 3. Tell the team in 2 sentences how to test the flow in Replit Preview.
+
+## Approved multiplayer
+- Hash passwords with an approved password hashing method. Protect sessions, authenticate connections and reconnects, check ownership per action and invalidate access on logout. Never broadcast emails or secrets.
+- Validate message types, size, values, movement bounds and frequency. Limit live updates separately from abuse-prone routes. Remove stale players on leave and prevent duplicate presence on reconnect.
+- Keep movement and animations transient. Isolate each player's challenges and conversations. Derive eligible rewards, prices and affordability on the server. Reject forged results, duplicate claims and invalid purchases. Test with two clients.

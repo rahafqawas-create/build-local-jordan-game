@@ -34,3 +34,6 @@ description: Build pages in Arabic or another right-to-left language, or in Arab
 
 1. Open the Arabic page at phone width (see the `responsive` skill). Check nothing sits on the wrong side.
 2. Check one sentence with a phone number and one with an English brand name inside Arabic text.
+
+## Gameplay
+Apply RTL to Arabic menus, dialogue and labels. Keep the left joystick, right actions, camera axes, movement and world coordinates fixed. Test mixed JD amounts and usernames. If bilingual mode is approved, share game logic across languages.

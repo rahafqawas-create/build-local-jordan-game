@@ -1,6 +1,6 @@
 ---
 name: copy
-description: Write or fix the words on the page: headlines, buttons, form labels, error messages, emails to customers. Use when adding any text a customer will read, or when the owner says the words feel weak, long or unclear.
+description: "Write or fix the words on the page: headlines, buttons, form labels, error messages, emails to customers. Use when adding any text a customer will read, or when the owner says the words feel weak, long or unclear."
 ---
 
 # Copy

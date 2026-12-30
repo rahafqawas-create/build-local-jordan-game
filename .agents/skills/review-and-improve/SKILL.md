@@ -24,6 +24,9 @@ Give the team 5 concrete, fast checks to perform right now in **Replit Preview**
 4. **Phone check (360px–390px):** Shrink the preview to phone width — any sideways scroll, tiny buttons, or overlapping text?
 5. **Language & local tone:** Do the Arabic/English words sound natural for users in Jordan (matching Section 7 of `docs/spec.md`)?
 
+### Game checks during Step 2
+Use relevant CHECKS.md scenarios. Verify asset paths, textures, rig fit and animations. Move from exploration into a challenge and back. Test two clients through independent NPC conversations, rewards and reconnect. Record real device performance, simultaneous touches and stuck inputs. Mark missing evidence Pending. Separate early survey interest from anonymous gameplay feedback in docs/validation.md.
+
 ## Step 3: Sort Every Finding Into 3 Buckets in `docs/review-log.md`
 After the team replies with what they saw, record a new Review Cycle in `docs/review-log.md`:
 - **Must Fix Now (Broken):** Crashes, dead buttons, unusable phone layout, broken RTL, security leaks.

@@ -30,3 +30,6 @@ Pass means: no sideways scrolling, nothing cut off, nothing overlapping, the mai
 ## Before you say done
 
 Tell the owner which widths you checked and anything that still looks off.
+
+## Gameplay
+Let the canvas fill the available viewport outside the menu width limit. Anchor controls inside safe areas and keep menus readable. Confirm orientation policy. On a real phone hold the left joystick while looking and tapping jump or interact on the right. Release each finger separately and check for stuck inputs after rotation or opening Settings. Retest with laptop keyboard and mouse.

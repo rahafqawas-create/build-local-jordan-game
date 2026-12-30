@@ -7,6 +7,8 @@ This repository is the **IT ZONE PLUS (Hashemite University)** starter kit for t
 - **Team rule:** Maximum 3 registered builders per team. Keep explanations clear for mixed-experience students using Replit for the first time.
 - **Core rule:** Write the spec first, break it into tiny steps second, build one task at a time third, and review before moving on.
 
+For this Downtown Amman game, use the approved `docs/spec.md` for project decisions and `docs/plan.md` for task order. Apply the gameplay exceptions in `game-development` only within approved scope. If instructions conflict, pause and resolve them with the team. Keep all approval and security rules. Reuse existing code, assets and data.
+
 ## Mandatory Working Rules on Replit
 1. **Read files before acting:** Always read `AGENTS.md`, `docs/spec.md`, and `docs/plan.md` before writing code. Also check `docs/review-log.md` during improvement passes.
 2. **Respect Plan Mode:** When the user asks to brainstorm, review, plan, or explain — or asks "do not write code yet" — **do not edit code files**. Wait for approval.
@@ -19,7 +21,7 @@ This repository is the **IT ZONE PLUS (Hashemite University)** starter kit for t
    - Only add a backend, login, or **Replit Built-in PostgreSQL** when `docs/spec.md` clearly requires shared saved data or accounts — explain why in one sentence and wait for the team's approval first.
 8. **Secrets stay in Replit Secrets:** Never hardcode API keys, tokens, passwords, or database URLs in any file. Always instruct the team to add them in **Replit Tools > Secrets** and read them from environment variables on the server only.
 9. **After every build task:**
-   - Tick the finished task in `docs/plan.md`.
+   - Report actual results. Leave pending work unchecked as Ready to Test and failures unchecked as blocked. Tick only the requested task in `docs/plan.md` after all required checks pass.
    - Summarize what changed in **2 plain sentences**.
    - Give a **30-second test checklist** (exact clicks/taps to check in Replit Preview on desktop and phone width).
    - Remind the team to verify it works before starting the next task (and to keep this working state as a clean Replit Checkpoint).
@@ -35,6 +37,7 @@ This repository is the **IT ZONE PLUS (Hashemite University)** starter kit for t
 
 ### Small-Step Building & Continuous Review
 - `replit-workflow`: Guide Replit beginners on Plan Mode, Build Mode, saving credits, Checkpoints/Rollback, Secrets, and 3-builder collaboration.
+- `game-development`: Implement or test approved Babylon.js first-person gameplay, assets and multiplayer. Keep private progress separate from live movement.
 - `one-task`: Implement exactly one micro-task from `docs/plan.md`, then stop with a 30-second test checklist.
 - `review-and-improve`: Review what was built against `docs/spec.md`, log issues in `docs/review-log.md` (*Fix Now / Improve Next / Park*), and queue only the top 1–3 fixes in `docs/plan.md`.
 - `debug`: Reproduce first, state the cause in one sentence before editing, change one thing at a time, and obey the 2-strike rollback rule.

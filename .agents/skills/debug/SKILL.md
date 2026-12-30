@@ -14,3 +14,6 @@ description: Find and fix the root cause when something breaks, an error appears
    - Summarize in 3 short bullets what you tried and what you learned.
    - Tell the team to **Roll back** to their last working Replit Checkpoint, open a **fresh Agent chat**, and paste **Prompt 5E** from `docs/prompts.md`.
 7. **When fixed:** Tell the team in 2 plain sentences what was wrong, what changed, and the exact 15-second check in Replit Preview to verify it works.
+
+## Game reproduction
+During reproduction check asset paths and case, texture loads, skeleton and animation clips. Trace transitions between movement, menus and challenges. Compare two clients across disconnect and reconnect. Record real phone multi-touch behavior, load times and frame rate before and after the focused fix. Redact private data and secrets from diagnostics.

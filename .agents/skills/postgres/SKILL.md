@@ -25,3 +25,6 @@ description: Design simple tables, write safe parameterized queries, and connect
 ## Before You Say Done
 1. Explain each table to the team in 1 plain line (what it stores).
 2. Run the main create + read action end-to-end in Replit Preview, refresh the page, and confirm the saved record stays there.
+
+## Game progress
+Confirm database availability first. Save only approved private account, avatar, integer fils balance and progress data. Never write per-frame positions, rotations or animations. Use parameterized transactions with ownership checks, nonnegative balances and unique reward claims. Verify concurrent retries cannot pay twice or overspend.

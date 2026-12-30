@@ -1,6 +1,6 @@
 # Sprint Plan — Build Local (IT ZONE PLUS)
 
-Do not write this by hand if you are unsure — run **Prompt 3** in `docs/prompts.md` (using the `sprint-plan` skill in Replit **Plan Mode**) right after `docs/spec.md` passes `spec-review`.
+After `docs/spec.md` passes `spec-review`, use `sprint-plan` with **Prompt 2A** from `docs/prompts.md` in Replit Plan Mode to propose the plan. After team approval, use **Prompt 2B** in Build Mode to save only the plan.
 
 ## Micro-Task Rules
 - **One task = one small, visible change** you can test in Replit Preview in **1 to 2 minutes**.
