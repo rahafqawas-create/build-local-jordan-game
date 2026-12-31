@@ -8,10 +8,12 @@ Build Local rewards **real usage in Jordan**, not slides or guesses. Start testi
 
 ## 1. Validation Target
 
-- **Selected Track:** ... *(Kill a Spreadsheet / Build for Here / Build a Game)*
+- **Selected Track:** Build a Game
+- **First 10 tester recruitment group:** Mixed university students, friends and family in Jordan; actual participants not yet recorded.
+- **Release schedule target:** recruit by Jan 6 and share verified public testing build Jan 7; confirm official target and timing with Unit Lead.
 - **Official Build Local Track Target:** `[FILL IN FROM BUILD LOCAL RULES — e.g., X real users, Y active workflows replaced, or Z unique players/sessions]`
 - **Published Live Replit URL:** ...
-- **Current Progress:** `0` / `[TARGET]`
+- **Current Progress:** `0` recorded in this log / `[TARGET]` (official target pending; do not count concept-survey responses)
 
 ---
 
@@ -19,14 +21,14 @@ Build Local rewards **real usage in Jordan**, not slides or guesses. Start testi
 
 1. Send the tester your **live public Replit link** on their own phone.
 2. **Do NOT explain how to use it.** Watch silently or ask them to send a voice note / screen recording.
-3. Give them one tiny mission matching Section 3 of `docs/spec.md` (e.g., *"Try playing one round"* or *"Try logging today's attendance"*).
+3. After they enter the playable world, give the approved mission without explaining controls: move, look around and interact with an eligible object or NPC within one minute. Record whether they succeed unaided and the elapsed time. A longer gameplay test can follow.
 4. Write down **where they hesitated**, **what confused them**, and **whether they would use or share it again**.
 
 ---
 
 ## 3. Tester Log
 
-| # | Date | Tester Profile (No Private Info) | Completed Core Action Without Help? (Y/N) | Where They Got Stuck or Confused | What They Liked / Real Quote | Action Taken? |
+| # | Date | Tester Profile (No Private Info) | Completed Core Action Without Help Within 60s? (Y/N; elapsed time) | Where They Got Stuck or Confused | What They Liked / Real Quote | Action Taken? |
 |---|---|---|---|---|---|---|
 | 1 | | | | | | |
 | 2 | | | | | | |

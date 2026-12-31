@@ -54,14 +54,14 @@ Every time you work in Replit Agent, follow this exact loop:
 | `replit.md` | Automatic instructions Replit Agent reads every time you chat. |
 | `AGENTS.md` | Core rules shared across AI tools (keeps Agent disciplined). |
 | `docs/prompts.md` | **Your main day-by-day handbook.** Copy-paste guided prompts from Day 1 to Demo Day. |
-| `docs/spec.md` | Your 1-page product or game blueprint. Fill this with Agent before coding. |
+| `docs/spec.md` | Your concise numbered product/game blueprint plus detailed game appendix. Fill this with Agent before coding. |
 | `docs/plan.md` | Your 3-milestone micro-task checklist. Agent builds one task at a time from here. |
 | `docs/review-log.md` | Your continuous review & improvement tracker (*Fix Now / Improve Next / Park*). |
 | `docs/validation.md` | Your real user testing & validation evidence log for Build Local judges. |
-| `docs/examples/` | 3 complete Jordan-focused example specs — one for each Build Local track. |
+| `docs/examples/` | 3 original example specs for learning only; not requirements for our game. The generic 60-second quiz, no-login and localStorage example must not override our approved spec. |
 | `docs/deploy.md` | How to publish your live link on Replit and manage Replit Secrets safely. |
 | `docs/security.md` | Simple pre-launch safety checklist. |
-| `.agents/skills/` | **21 ready-to-use Replit Agent skills** (trigger via `/` in Agent chat or by name). |
+| `.agents/skills/` | **22 ready-to-use Replit Agent skills (including game-development)** (trigger via `/` in Agent chat or by name). |
 | `CHECKS.md` & `check.sh` | Pre-demo green/red quality checks. |
 | `app/` | Clean working starter web page (`index.html`, `style.css`, `app.js`). |
 
@@ -72,7 +72,7 @@ Every time you work in Replit Agent, follow this exact loop:
 You can trigger any skill in Replit Agent by typing `/` (or `+`) and picking the skill, or writing *"Use the `skill-name` skill..."*.
 
 - **1. Planning Your Idea:** `idea-to-track`, `spec-review`, `sprint-plan`, `game-design`
-- **2. Small-Step Building & Continuous Review:** `replit-workflow`, `one-task`, `review-and-improve`, `debug`, `explain`
+- **2. Small-Step Building & Continuous Review:** `replit-workflow`, `one-task`, `game-development`, `review-and-improve`, `debug`, `explain`
 - **3. Look, Language & Quality:** `design`, `copy`, `responsive`, `rtl`, `frontend`, `backend`, `postgres` *(plus `nextjs` optional)*
 - **4. Real Users, Launch & Demo:** `user-validation`, `launch`, `ship-check`, `demo-pitch`
 

@@ -1,21 +1,64 @@
-# Game Specification — Draft v0.3
+# Product / Game Spec — Build Local (IT ZONE PLUS)
 
-**Status:** Technology stack, server-side session authentication and currency-only gameplay persistence approved (Dec 31, 2026); remaining specification decisions and overall team review Pending. Not approved for gameplay implementation.
+**Draft v0.4 — Pending team review and Unit Lead Gate 1 (31 December 2026).** No gameplay implementation is authorized. Technology stack, server-side sessions, currency-only gameplay persistence, Arabic RTL, mobile landscape and desktop controls remain approved. The three decisions from the latest specification review are incorporated below. The original template's Sections 0–7 are restored; Appendix A preserves the detailed requirements from the team's v0.3 repository snapshot. Pending means not finalized; do not implement dependent features by guessing.
 
-**Basis:** Jordan_Game_Master_Handoff.md and subsequent confirmed decisions on Arabic RTL, mobile landscape and desktop controls, plus the team-approved technology stack, technical requirements, server-side session authentication and clarified persistence scope (Dec 31, 2026). The customized repository template was not available for inspection; this standalone draft must be reconciled with its existing headings and required fields before replacing the repository file.
+## 0. Team & Track
 
-## 1. Project overview
+- **Product / Game Name:** `build-local-jordan-game` (temporary project identifier; final name Pending).
+- **Registered Builders (max 3):** Raneem (Game Design & Assets) and Rahaf (Technical Implementation), two Hashemite University teammates; official registration details Pending confirmation.
+- **Build Local Track (keep ONLY one):**
+  - [x] Build a Game (replayable game rooted in Jordanian culture, language, or everyday life)
+- **Language & Direction:** Arabic RTL text/menus; natural Jordanian Arabic; fixed gameplay controls are not mirrored.
 
-- **Game name:** Pending (use existing temporary project identifier).
-- **Competition / track:** Build Local / Build a Game.
-- **Team:** Two builders, Hashemite University students; implementation teammate and design/assets teammate. Official registration details and competition requirements: Pending verification.
-- **Audience:** Jordanian users interested in games, tourism and local culture.
-- **Concept:** A mobile-first, first-person 3D multiplayer browser game recreating a compact, recognizable part of Downtown Amman (وسط البلد), starting near the Roman Theater. Players explore, meet other players, interact with authentic local businesses and complete replayable challenges.
-- **Value:** Combine real places, permitted local voices, local business experiences and enjoyable gameplay rather than a passive tourism brochure.
-- **Success:** A small, working, tested MVP with meaningful exploration and interaction. Proposed first-minute validation: a player who has entered the world can navigate and perform a meaningful interaction; exact measurable target Pending. No mandatory 60-second whole-game duration.
-- **Delivery:** Public browser link for mobile and desktop/laptop; no installation, native app or PWA required.
+## 1. One Line
 
-## 2. Core gameplay and user flows
+Jordanian players who enjoy games and local culture explore a recognizable 3D Downtown Amman together, complete replayable challenges and experience local businesses so they can enjoy and rediscover the city through play.
+
+## 2. The First Screen (or Core Game Loop)
+
+A new player opens the mobile-first browser game and is presented with a simple Arabic registration/login flow; the exact first-screen visual design is Pending. After registration the player chooses a fully dressed avatar; returning players log in and restore their saved appearance and dinar balance without repeating onboarding. Players enter near the Roman Theater and freely explore in first person with simultaneous landscape touch controls or desktop keyboard/mouse. They can interact with NPCs and local venues, including the Souq Al-Sukar memory challenge across three fixed stores with six varying target products and the Hashem Restaurant experience. After a challenge or visit, they can continue exploring; no forced whole-game timer or restart.
+
+## 3. Done Looks Like (Version 1 Test)
+
+Within one minute **after entering the playable world**, a new player can independently move, look around and successfully interact with an eligible object or NPC without help.
+
+This confirmed usability criterion complements the full P0 acceptance criteria in Appendix A; it does not limit the duration of the game or replace registration and onboarding tests.
+
+## 4. Data & Tech Needs (Keep It Simple!)
+
+- **Needs user accounts / login?** YES — secure email, username and password accounts, PostgreSQL-backed server-side sessions, login and logout.
+- **Needs shared saved data seen by multiple users?** YES — shared real-time player presence and server-managed persistent account profiles, avatar appearance and virtual JD balances; private account details and balances are not shared with other users. Only the balance is persistent gameplay progression. Transient movement and challenge baskets are not saved as player inventory; retain minimal technical integrity records where necessary.
+- **Needs an external API or AI key?** NO — no external gameplay API or AI key planned.
+- **Approved technology:** Babylon.js, HTML/CSS/JavaScript, Node.js, Express.js, Socket.IO, Replit PostgreSQL, GLB/glTF (GLB preferred), Babylon.js built-in gravity/collisions, GitHub. Babylon.js Audio or Web Audio API (selection at the audio task). See Appendix A for constraints and authentication requirements.
+
+## 5. User Validation Plan (Real Users in Jordan)
+
+- **Official Build Local track validation target:** Pending verification with Unit Lead; the first-ten recruitment goal is not claimed as the official competition target.
+- **Who are our first 10 real testers?** A mixed group of university students, friends and family in Jordan (confirmed recruitment group); actual participants are not yet confirmed. Use anonymous tester labels; do not publish personal contact details.
+- **How will we put the live Replit link in their hands by Day 7?** Prepare invitations and recruit the group by January 6; target sharing the verified public Replit link on January 7 through direct messages or existing permitted contacts, subject to deployment approval and P0/security checks. This follows the daily release schedule; confirm the instructor's day-count expectations with the lead. The proposed delivery channel is not a claim that invitations have already been sent.
+- Ask testers to complete the Section 3 interaction without guidance, then observe further core gameplay as appropriate; record actual results and anonymous friction points in `docs/validation.md`.
+
+## 6. Not in Version One (Strict Scope Cuts)
+
+- Expansion beyond compact Downtown Amman, drivable vehicles or traffic simulation, moving pedestrian NPCs, dynamic weather/day-night, advanced physics/carrying/cooking.
+- Permanent product inventory, paid clothing ownership, levels/XP/achievements or separate P0 progression, user-uploaded clothing images.
+- Unrestricted global text chat, voice chat, friend systems, complex matchmaking, global leaderboards or WhatsApp score sharing.
+- Background music, real-money payments, generative gameplay AI or unapproved external integrations.
+- Superseded impostor, horror, mission-race and parkour concepts.
+
+P1 Should Have and P2 Extra Time remain conditional, not mandatory Version 1 requirements; see Appendix A. Do not implement them without capacity, explicit approval and a scheduled plan task.
+
+## 7. Words & Tone
+
+- **Tone:** Authentic, natural Jordanian Arabic, approachable and suitable for local players.
+- **Words users actually say (Use):** Suggested examples for team review: وسط البلد، سوق السكر، دينار، اجمع، اشتري.
+- **Words to avoid (Never):** Avoid stiff literal translations, unexplained technical jargon and language implying real-money payment. Final microcopy and NPC dialogue scripts remain Pending review.
+
+---
+
+## Appendix A — Detailed game requirements (preserved from v0.3)
+
+### A.1 Core gameplay and user flows
 
 The shared world remains available after a mini-game. Players explore freely, earn virtual JD through approved challenges, spend JD at supported venues and continue exploring. No mandatory round restart or repeated Play menu.
 
@@ -24,16 +67,16 @@ The shared world remains available after a mini-game. Players explore freely, ea
 | New player | Register with email, username and password → select dressed avatar → enter world near Roman Theater. |
 | Returning player | Log in → restore saved avatar and balance → enter world without repeating onboarding. |
 | Exploration | Move and look around → approach and target an eligible object or NPC → interact → continue exploring. |
-| Memory challenge | Start challenge → view/memorize list → search and collect products → finish under approved rules → receive correctness feedback and eligible reward → replay or continue exploring. |
+| Memory challenge | Start challenge → view/memorize six target products → search across three fixed Souq Al-Sukar stores and collect products → finish under approved rules → receive correctness feedback and eligible reward → replay or continue exploring. |
 | Hashem | Interact with employee → view authentic menu → select food/drinks → validate purchase → receive confirmation → sit or continue exploring. |
 | Multiplayer | Independent players enter shared world → see each other and move freely → interact independently or sit together. |
 | Settings | Adjust volume/mute → return to game or log out. |
 | Café (conditional P1) | Sit at table → first seated host starts when required players are ready → play in separate 2D interface → receive result → return to café. |
 | Passport (conditional P1) | Visit approved location and meet approved stamp conditions → receive stamp; detailed conditions and persistence Pending. |
 
-## 3. Functional requirements and priorities
+### A.2 Functional requirements and priorities
 
-### P0 — Must Have
+#### P0 — Must Have
 
 **FR-01 World and exploration**
 - Compact recognizable Downtown Amman with simplified Roman Theater and safe spawn nearby. Exact spawn, streets, dimensions, boundaries and accessible venues Pending field research.
@@ -68,8 +111,8 @@ The shared world remains available after a mini-game. Players explore freely, ea
 **FR-07 Memory challenge**
 - First required complete mini-game: memorize recognizable products, search 3D shelves/venues, look at and collect eligible objects using interaction control, automatically add to temporary basket, finish, receive correctness feedback and eligible virtual JD reward, replay.
 - Independent transient challenge state per player; no physical carrying or permanent inventory. Collected products and the basket exist only for the challenge, are cleared for a new round and are not saved to PostgreSQL as player-owned items or restored across login sessions. Detailed live reconnect behavior remains Pending. Validate challenge completion/results and rewards server-side; reject forged results and prevent duplicate claims for a single completion.
-- Baseline in Handoff: single supermarket. Later design proposal: Souq Memory Challenge with three fixed shops, six target products varying between rounds and limited collection time. Final venue and adoption of proposal **Pending team confirmation**; do not implement venue-specific assumptions.
-- Pending: products, distribution/list size, memorization and collection durations, scoring, completion, wrong/missing items, replay and reward rules.
+- Confirmed Dec 31, 2026: Souq Memory Challenge in Souq Al-Sukar (سوق السكر), across three fixed stores, with six target products varying between rounds and a limited collection phase. This replaces the earlier single-supermarket concept. Use placeholder products and stores for prototype testing; real store identities, permissions, and detailed rules must be approved before venue-specific integration.
+- Pending: exact three stores, permissions, product pool and distribution, memorization and collection durations, scoring, completion, wrong/missing items, replay and reward rules. The target count of six is confirmed; do not treat it as unresolved.
 
 **FR-08 Hashem Restaurant experience**
 - Recognizable authorized exterior/interior, actual menu and real JD prices represented in virtual currency.
@@ -86,24 +129,24 @@ The shared world remains available after a mini-game. Players explore freely, ea
 - Permitted prerecorded NPC replies, shopkeeper calls, Downtown/market/restaurant ambience, walk/run footsteps and collection/UI/payment/reward feedback. Use Babylon.js Audio or the Web Audio API for spatial audio, environmental sounds, NPC voices, footsteps and interaction feedback; positional sources where practical; mute/volume settings. No background music or real-time AI voice generation.
 - Audio scripts, triggers, asset permissions and subtitle behavior Pending.
 
-### P1 — Should Have (after stable P0)
+#### P1 — Should Have (after stable P0)
 
 1. Café multiplayer card game: real café setting, seating, first seated host, start when enough participants ready, separate 2D interface, synchronized valid turns/results/rewards and return to café. Exact rules (Hand is a candidate), 2 or 4 players, disconnect and start conditions Pending.
-2. Quick Chat using predefined Jordanian phrases; exact phrases Pending.
+2. Quick Chat using predefined Jordanian phrases; exact phrases Pending. Raneem has proposed moving Quick Chat ahead of café cards; Rahaf’s agreement is pending, so the existing order remains unchanged.
 3. Additional vegetable/fruit shops with simple purchase feedback, no permanent inventory.
 4. Tourism passport with approved visit stamps and conditions; exact rules Pending.
 5. Expanded avatar customization and improved fixed daytime lighting/visual polish where feasible.
 
-### P2 — Extra Time
+#### P2 — Extra Time
 
 - Fictional cable car experience (not represented as an existing real installation), Roman Theater photography, proximity-based username display, café ordering, additional venues/mini-games, optional T-shirt and additional clothing, email verification/password recovery.
 - No third mini-game until the first two are secure. Optional features require capacity and approval; do not compromise P0.
 
-### Out of scope
+#### Out of scope
 
 Other tourism regions/cities; drivable vehicles or traffic simulation; moving pedestrian NPCs; advanced physics carrying/cooking; dynamic weather/day-night; persistent product inventory or separate P0 gameplay progression (levels, XP, achievements, mission history); purchasable clothing or image-to-clothing uploads; unrestricted global text chat, voice chat, friend systems or complex matchmaking; global leaderboards, WhatsApp score sharing, background music, real-money payments, generative gameplay AI; superseded impostor, horror, mission-race and parkour concepts.
 
-## 4. Non-functional requirements
+### A.3 Non-functional requirements
 
 - **Compatibility and usability:** Mobile-first landscape browser experience and desktop keyboard/mouse; readable Arabic RTL, simultaneous touch input, minimal onboarding and clear feedback.
 - **Performance:** Prioritize smooth mobile and desktop gameplay. Lightweight low-poly assets, textures, simple collisions and lighting; reuse meshes/materials/animations, load assets efficiently and bound network update frequency. Verify actual device loading, FPS, responsiveness and stable rendering on representative devices. Numeric FPS, latency, loading and concurrency targets Pending prototype measurements.
@@ -113,7 +156,7 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 - **Reliability:** Handle join/leave/reconnect and failed operations without corrupting the saved balance or granting duplicate rewards. Detailed behavior Pending.
 - **Authenticity and licensing:** Use original or authorized assets, business references and recordings; verify licenses, attribution, distribution rights and actual model/rig compatibility. No copying protected game UI/content.
 
-## 5. Acceptance criteria (future tests; none executed)
+### A.4 Acceptance criteria (future tests; none executed)
 
 | ID | Observable acceptance criterion |
 | --- | --- |
@@ -123,14 +166,15 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 | AC-04 | Two independent clients see each other's usernames, position, orientation and animations; join/leave/reconnect behave according to approved rules. |
 | AC-05 | Avatar remains dressed; required animation transitions and sitting work on compatible assets; saved appearance restores. |
 | AC-06 | Two players interact with the same NPC independently; correct choices and replies play without interfering with the other player's dialogue. |
-| AC-07 | Memory challenge supports correct, incorrect and incomplete outcomes under approved rules; collection, feedback, replay and eligible reward work; one completion cannot be claimed twice; a new round starts with an empty basket and signing in again does not restore collected products. |
+| AC-07 | The Souq challenge presents six target products from the approved product pool across three fixed stores, varies target selections across rounds, and supports correct, incorrect and incomplete outcomes under approved rules; collection, feedback, replay and eligible reward work; one completion cannot be claimed twice; a new round starts with an empty basket and signing in again does not restore collected products. |
 | AC-08 | Hashem menu shows approved items/prices; valid purchase updates balance, invalid or unaffordable purchase is rejected; confirmation and seating work for independent players. |
 | AC-09 | Saved balance and avatar restore on another device; unauthorized access, forged game results, balance/price tampering and duplicate rewards are rejected; expired or logged-out sessions cannot access protected routes or multiplayer. |
 | AC-10 | Arabic RTL menus and HUD are readable without reversing movement or camera; audio triggers correctly, spatial sources respond to listener position where applicable, and mute/volume settings work; no background music. |
 | AC-11 | Representative mobile and desktop devices complete core flows without blocking errors or crashes; measurable performance targets to be agreed and tested. |
 | AC-12 | If included, café participants can start, complete server-validated synchronized turns/results, handle departure under approved rules and return to café; rewards cannot duplicate. Other included optional features receive explicit criteria before implementation. |
+| AC-13 | After entering the world, a new player independently moves, looks around and successfully interacts with an eligible object or NPC within one minute without help. |
 
-## 6. Technical constraints (confirmed only)
+### A.5 Technical constraints (confirmed only)
 
 - **Approved stack:** Babylon.js for 3D rendering, scene management and character animations; HTML, CSS and JavaScript frontend; Node.js backend runtime; Express.js backend framework; Socket.IO real-time synchronization; Replit PostgreSQL for persistent accounts, sessions, avatar appearance and integer-fils balance; no permanent item inventory or separate gameplay progression in P0; GLB/glTF assets (GLB preferred); Babylon.js built-in collisions and gravity for basic movement; GitHub version control.
 - **Audio:** Babylon.js Audio or Web Audio API; select the simpler suitable option at the approved audio task. No background music.
@@ -140,20 +184,20 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 - Detailed architecture, database schema, exact authentication libraries, hashing parameters, session lifetime and dependencies, audio API selection, hosting configuration, implementation tasks and scheduling remain subject to development planning and approval. Keep implementation simple, modular and credit-efficient.
 - Authentication design references: [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 
-## 7. User validation and delivery
+### A.6 User validation and delivery
 
 - Validate actual playable core on representative phone and desktop and at least two independent clients; collect anonymous real player feedback after a meaningful playable version is available.
 - Pre-launch concept surveys are research, not gameplay validation. Use concrete tasks such as completing the memory challenge; record actual success, issues and replay feedback in the existing Starter Kit validation workflow.
-- Test participants, device/browser coverage, official validation targets, deadlines and submission rules Pending confirmation with team lead. Intended deliverables are a working public link and two-minute gameplay video, subject to official confirmation.
+- The first 10 tester recruitment target is a mixed group of university students, friends and family in Jordan. Actual participants, device/browser coverage, official validation targets, deadlines and submission rules remain Pending confirmation. Intended deliverables are a working public link and two-minute gameplay video, subject to official confirmation.
 - Preserve security, testing, checkpoint/rollback, user validation and automatic task tracking in docs/plan.md. No implementation or deployment authorization is implied by this draft.
 
-## 8. Pending decisions and information
+### A.7 Pending decisions and information
 
 | Area | Pending |
 | --- | --- |
 | Branding | Name, palette, typography and visual identity. |
 | World | Field visit status, map scale/boundaries, streets, entrances, exact spawn, final venues and permissions. |
-| Memory challenge | Confirm supermarket vs multi-store Souq proposal; products, counts/distribution, timers, scoring, wrong/missing items, finish and replay rules. |
+| Memory challenge | Exact three stores and permissions; product pool/distribution, timers, scoring, wrong/missing items, finish and replay rules. Three fixed stores and six target products are confirmed. |
 | Economy | Initial JD, reward amounts/conditions, repeat rewards, purchase effects. |
 | Hashem | Actual menu, prices, permission, seating and post-purchase presentation details. |
 | Avatars | Defaults, colors, actual asset licenses, rig/wardrobe fit and animation compatibility. |
@@ -161,10 +205,10 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 | Audio | Scripts, recordings, licenses/permissions, triggers and asset selection. |
 | Multiplayer | Practical capacity, detailed reconnect/disconnect and session presentation. |
 | P1/P2 | Café location/rules/player count/start/leave conditions, quick chat phrases, passport stamp rules and any future passport persistence (not part of P0), optional feature inclusion. |
-| Validation | Representative devices, measurable performance and first-minute targets, tester recruitment and official competition rules. |
+| Validation | Representative devices, measurable performance targets, specific tester recruitment and official competition rules. First-minute criterion and mixed tester group are confirmed. |
 | Authentication | Server-side session approach approved; confirm compatible libraries, hashing parameters, session lifetime and required dependency approval before implementation. |
 | Planning | Detailed architecture, database schema, audio API selection, implementation tasks, scheduling and deployment feasibility (stack already approved). |
 
-## 9. Review and approval
+### A.8 Review and approval
 
-Draft only. Reconcile this document with the actual customized docs/spec.md template, AGENTS.md, replit.md, docs/prompts.md and relevant specification skills before adopting it in the repository. Resolve critical Pending decisions before implementing dependent features, including remaining authentication implementation details and game-specific rules. The approved stack does not authorize implementation. Obtain team approval before finalizing the specification or proceeding to the approved development plan. No gameplay implementation or tests have been performed as part of this draft.
+Draft only. The numbered Sections 0–7 restore the instructor template reviewed against the uploaded team repository; this appendix preserves the detailed v0.3 requirements. The accompanying consolidated review proposes consistency corrections across the kit; do not treat this draft or its accompanying files as applied or approved. Confirm remaining blocking information and obtain team and Unit Lead Gate 1 approval before running sprint-plan / Prompt 2A. Resolve feature-specific Pending decisions before dependent implementation. The approved stack does not authorize implementation. Prompt 0 in Replit, team plan approval and Unit Lead Gate 2 are still required. No gameplay implementation or tests have been performed as part of this draft.

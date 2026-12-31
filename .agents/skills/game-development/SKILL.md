@@ -5,7 +5,7 @@ description: Implement or test approved first-person Babylon.js gameplay, touch 
 
 # Game development
 
-Read the approved spec and plan. Follow one-task for a single requested change. Resolve conflicts before building. Confirm backend, real-time transport, database availability and hosting before depending on them. No new dependency without approval.
+Read the approved spec and plan. Follow one-task for a single requested change. Resolve conflicts before building. Use the approved Node.js/Express, Socket.IO and Replit PostgreSQL stack. Confirm actual availability, hosting compatibility and costs before depending on them; do not assume deployment type or install unapproved packages. No new dependency without approval.
 
 ## Build the smallest playable area first
 - Use HTML, CSS, JavaScript and Babylon.js. Graybox with simple shapes, basic lighting and a safe Roman Theater plaza start before detailed art. Keep a recognizable theater in the finished scene.
@@ -21,5 +21,5 @@ Read the approved spec and plan. Follow one-task for a single requested change. 
 
 ## Shared world
 - Follow backend and postgres guidance. Synchronize public username, position, orientation and animation at a bounded rate. Keep private account data off the public stream. Temporary identities are for prototypes only.
-- Keep progress on the server, device preferences in localStorage if needed. Validate game results, purchases and virtual JD rewards on the server.
+- Persist private accounts, PostgreSQL-backed sessions, approved avatar appearance and integer-fils JD balance; retain only minimal technical integrity records as required. Balance is the only persistent P0 gameplay progression. Challenge baskets and collected/purchased items are not persistent inventory. Device preferences may use localStorage, never authoritative accounts, sessions or currency. Validate game results, purchases and virtual JD rewards on the server.
 - Test relevant CHECKS.md scenarios including two independent clients, simultaneous actions, leave/reconnect, failed purchases and duplicate claims. Report actual results and pending device tests.

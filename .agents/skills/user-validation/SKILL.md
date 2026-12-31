@@ -15,7 +15,7 @@ Build Local values **real people actually using or playing what you built** — 
 ## Step 2: Prepare a Non-Leading 5-Minute Test Kit
 Give the team (and any supporting contributors helping with outreach):
 1. **A short WhatsApp invite message** (natural Arabic + English options) with the live `.replit.app` link and **zero tutorial** — let the product speak for itself.
-2. **One tiny mission** matching Section 3 of `docs/spec.md` (e.g., *"Try completing one booking"* or *"Play one 60-second round and tell me your score"*).
+2. **One tiny mission** matching Section 3 of `docs/spec.md`: after entering the world, independently move, look around and interact with an eligible object or NPC within one minute. Give no tutorial; record actual time and result. A longer challenge round may follow, but does not replace this criterion.
 3. **Three honest follow-up questions:**
    - What was the first thing that confused you or slowed you down?
    - Would you actually use/play this again next week? Why or why not?
@@ -24,7 +24,7 @@ Give the team (and any supporting contributors helping with outreach):
 ## Step 3: Log Clean, Anonymized Evidence in `docs/validation.md`
 When the team brings back tester notes:
 - **Never write real private phone numbers, emails, or full student IDs into the repo.** Use clean labels like `HU Student #3 (SE)` or `Cafe Owner #1 (Zarqa)`.
-- Add each tester row to `docs/validation.md` and update the **Current Progress** counter honestly (never inflate or fake numbers!).
+- Recruit the approved mixed group of university students, friends and family in Jordan (first 10 recruitment goal, not the official competition target). Add each tester row to `docs/validation.md` and update the **Current Progress** counter honestly (never inflate or fake numbers!). Keep concept survey responses separate.
 
 ## Step 4: Close the Loop Into Real Improvements
 1. Spot the **#1 or #2 repeated friction points** across testers (ignore isolated one-off feature requests).

@@ -11,7 +11,7 @@ Build Local requires a **live working link** that anyone (real users in Jordan a
 In Replit Agent (**Plan Mode**), run:
 > `Use the launch skill, then the ship-check skill. Report every item in CHECKS.md and docs/security.md as PASS or FAIL. Do not fix anything yet.`
 
-Fix any **FAIL** or **RISK** lines before publishing.
+Fix any **FAIL** or **RISK** lines required for initial publication before publishing. Follow the stage rules in CHECKS.md: live-link, real-user and final video evidence that cannot exist yet stays Pending and must be verified later. Do not invite testers before the post-publish checks pass.
 
 ---
 
@@ -28,7 +28,7 @@ Fix any **FAIL** or **RISK** lines before publishing.
 1. Click the **Deploy** (or **Publish**) button at the top-right of your Replit workspace.
 2. Choose the deployment type that matches your project:
    - **Static Deployment:** Best if your app/game is plain HTML/CSS/JS (e.g., the `app/` folder) or a frontend-only Vite build with no backend server. Set the **Public Directory** to `app` (or `dist` if using Vite). Fastest and cheapest!
-   - **Autoscale Deployment:** Best if your app has a backend server (Node/Express, Python/FastAPI, etc.) and/or connects to **Replit Built-in PostgreSQL**. Scales automatically when judges and testers open your link.
+   - **Server-capable deployment:** This game requires Node.js/Express, Socket.IO and Replit PostgreSQL. Do not choose Static Deployment for the shared game or assume Autoscale is suitable. Verify current Replit hosting options, persistent Socket.IO connectivity/reconnects, instance behavior, database/Secrets availability and costs with the team before selection. If more than one instance is possible, verify shared-world synchronization or agree a suitable architecture. No paid deployment without explicit approval.
 3. Click **Deploy / Publish** and wait until the status turns green and gives you a public URL (`https://your-app-name.replit.app`).
 
 ---
@@ -38,7 +38,7 @@ Fix any **FAIL** or **RISK** lines before publishing.
 1. Copy your published `.replit.app` URL.
 2. Paste it into a **WhatsApp chat with yourself** to verify the preview card (title, description, image) looks clean.
 3. Open the link on your **phone in a private/incognito tab** (with mobile data or Wi-Fi, NOT signed into Replit).
-4. Complete the entire main action or one full game round from start to finish.
+4. Verify the live URL on independent phone and desktop clients, including mobile landscape input, two-client presence, reconnect and one complete challenge plus account/purchase flows. Only invite real testers once required post-publish checks pass.
 5. If anything breaks or shows an empty page, check the **Deployment Logs** in Replit and use the `debug` skill.
 
 ---

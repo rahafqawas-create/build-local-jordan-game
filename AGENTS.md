@@ -2,7 +2,7 @@
 
 Read `replit.md` and this file first, every time.
 
-For this Downtown Amman game, use the approved `docs/spec.md` for project decisions and `docs/plan.md` for task order. Apply the gameplay exceptions in `game-development` only within approved scope. If instructions conflict, pause and resolve them with the team. Keep all approval and security rules. Reuse existing code, assets and data.
+For this Downtown Amman game, use the approved `docs/spec.md` for project decisions and `docs/plan.md` for task order. Apply the gameplay exceptions in `game-development` only within approved scope. If instructions conflict, pause and resolve them with the team. Keep all approval and security rules. Reuse existing code, assets and data. Generic examples are reference only, not requirements. Unit Lead Gate 1 (spec) and Gate 2 (plan) precede implementation; milestone Review Gates are separate. Do not treat a draft or a Pending feature decision as approval.
 
 1. Read `docs/spec.md` before writing any code. If the spec is empty, has `...`, or still has `[GUESS]` marks, ask the team to finish it first using the `idea-to-track` or `spec-review` skill.
 2. Work from `docs/plan.md`. Build **one task at a time**. Never do more than the single task asked for.
@@ -15,7 +15,7 @@ For this Downtown Amman game, use the approved `docs/spec.md` for project decisi
 9. When something breaks, explain the cause in one sentence before fixing it. If **two attempts** do not fix it, stop, summarize what you tried, and recommend rolling back to the last working Replit Checkpoint.
 10. Write in plain words. Avoid unnecessary jargon; explain technical terms once when needed so every member learns.
 11. After every 2–3 tasks (or when asked to review), run the `review-and-improve` skill to inspect what was built against `docs/spec.md` and record priorities in `docs/review-log.md`.
-12. When asked to check before sharing or submitting, go through `CHECKS.md` and `docs/security.md` and report every line as PASS/FAIL or OK/RISK. Never weaken a check to make it pass.
+12. When asked to check before sharing or submitting, go through `CHECKS.md` and `docs/security.md` and report every line as PASS/FAIL or OK/RISK, with stage-specific Pending only for evidence not yet possible. Never call Pending a pass. Never weaken a check to make it pass.
 13. No new MCP connectors, plugins, or external services unless the spec names them or the team asks. Prefer read-only access first. See `docs/power-ups.md`.
 14. For Arabic or bilingual products, always follow the `rtl` and `responsive` skills so layouts work properly on phones in Jordan.
 15. Skills for this repo live in `.agents/skills/`. Use them when the task matches:

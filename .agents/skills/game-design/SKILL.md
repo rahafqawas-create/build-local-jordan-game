@@ -10,7 +10,7 @@ Your goal is a **fun, instantly playable, replayable Jordanian game** that works
 ## Explore Downtown Amman
 - Keep onboarding short. Register, choose a dressed avatar and enter facing the Roman Theater. Returning players resume without a redundant Play screen. Put logout in Settings.
 - Make the first action clear within five seconds. Explore freely in first person. Support simultaneous thumb controls (48px minimum targets on small phones) and keyboard/mouse.
-- Start with supermarket memory. Memorize products, look and press Collect to fill a temporary basket, review correct and missed items, earn eligible rewards, then replay or keep exploring. No whole-world timer, forced restart, rank or scorecard.
+- Start with the Souq Al-Sukar memory challenge: three fixed stores and six target products, with target selections varying across rounds. Exact stores, permissions, product pool, timer, scoring and rewards require approval before dependent work. Memorize products, look and press Collect to fill a temporary basket, review correct and missed items, earn eligible rewards, then replay or keep exploring. No whole-world timer, forced restart, rank or scorecard.
 - At Hashem, use independent employee conversations, order from the permitted menu at real JD prices, confirm virtual payment and sit together. Share the live link without sharing scores.
 
 ## Make It Unmistakably Jordanian
@@ -20,7 +20,7 @@ Your goal is a **fun, instantly playable, replayable Jordanian game** that works
 
 ## Feel and scope
 - Prototype with simple shapes and reuse lightweight scenery. Include visual feedback, permitted recorded voices, market ambience, footsteps, action sounds and mute/volume controls.
-- Support approved Babylon.js rendering, gravity, collisions, accounts, saved progress and simple real-time multiplayer. Consider the optional hosted cafe table with a synchronized 2D card game first after the core works and rules are approved.
+- Support approved Babylon.js rendering, gravity, collisions, accounts, saved avatar appearance, persistent virtual JD balance and simple real-time multiplayer. Keep baskets and item ownership transient. Optional cafe cards and Quick Chat remain conditional P1; preserve the current order unless both teammates approve a change.
 - Exclude advanced physics engines without separate approval, drivable cars, moving crowds, cooking, permanent inventory, city expansion, weather cycles, background music, voice or unrestricted chat, leaderboards, level editors and user submissions.
 
 ## Before you say done

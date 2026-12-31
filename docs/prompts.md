@@ -58,7 +58,7 @@ Wait for us to pick one before drafting docs/spec.md.
 ```text
 Use the game-design skill together with our answers above. Do not write any code yet.
 Plan mobile-first, first-person exploration of compact Downtown Amman from the Roman Theater. Support Babylon.js, accounts, simple real-time multiplayer, simultaneous touch and desktop keyboard/mouse.
-Describe a replayable supermarket challenge and Hashem visit, then return to free exploration. Avoid fixed whole-game timers, forced restarts and score sharing. Flag open decisions and feasibility risks.
+Describe the replayable Souq Al-Sukar memory challenge across three fixed stores with six target products varying between rounds, and the Hashem visit, then return to free exploration. Keep exact stores, product pool/distribution, timing, scoring and rewards pending until approved. Avoid fixed whole-game timers, forced restarts and score sharing. Flag open decisions and feasibility risks.
 Wait for our approval before updating docs/spec.md.
 ```
 
@@ -67,7 +67,7 @@ Wait for our approval before updating docs/spec.md.
 ```text
 Now write our finalized answers into docs/spec.md using the template already in docs/spec.md.
 Rules:
-- Keep it under one page and use our plain words.
+- Keep numbered Sections 0–7 concise, use our plain words and preserve the detailed approved game appendix. Confirm format with the Unit Lead; do not delete agreed requirements to meet a page limit.
 - Keep ONLY our selected Build Local track checked.
 - List at least 4 tempting features under "Not in version one".
 - Mark anything still uncertain with [GUESS] so we can fix it.
@@ -102,7 +102,7 @@ Rules for every task:
 - One small visible change testable in Replit Preview in 1-2 minutes.
 - Include a short "(Test: ...)" note on every task so any team member knows how to check it.
 - Do not include anything listed under "Not in version one".
-- Also recommend in 2 sentences the simplest Replit tech stack for this spec (plain HTML/CSS/JS in app/ OR Replit fullstack with built-in PostgreSQL) and explain why.
+- Use the already approved Babylon.js + HTML/CSS/JS, Node.js/Express, Socket.IO and Replit PostgreSQL stack. Explain how it fits in 2 sentences and identify unresolved architecture/hosting details. No React, Next.js or other new dependencies without approval.
 
 Show us the draft plan first and wait for our approval before editing docs/plan.md.
 ```
@@ -128,7 +128,7 @@ Read replit.md, AGENTS.md, docs/spec.md, and docs/plan.md.
 Build ONLY the next unticked task in docs/plan.md (Task [NUMBER]).
 
 Before editing any file, tell us in 1 sentence which files you will change and why.
-Follow the design, responsive, and frontend skills (and rtl skill if our spec is Arabic/bilingual).
+Use game-development for gameplay/3D/multiplayer tasks and game-design for mechanics. Use design, responsive, frontend and rtl for relevant UI tasks; preserve simultaneous landscape gameplay and fixed controls. Load only relevant skills.
 When done:
 1. Report actual results. Tick only that task in docs/plan.md after all required checks pass. Leave it unchecked if Ready to Test or blocked.
 2. Tell us what changed in 2 plain sentences.
@@ -263,7 +263,7 @@ Check every link and image alt text. List every file you changed, and remind us 
 ### Prompt 7B — Final Pre-Submission Audit (Do Not Fix Yet) `[PLAN MODE]`
 ```text
 Use the ship-check skill.
-Go through EVERY single line of CHECKS.md and docs/security.md and report each one as PASS/FAIL or OK/RISK with a 1-sentence reason.
+Go through EVERY single line of CHECKS.md and docs/security.md and report each one with a 1-sentence reason. Follow stage-specific PASS/FAIL/Pending and OK/RISK rules; final submission requires all final evidence including video. Pending is never PASS.
 Also check if we can run `bash check.sh`.
 Do not fix anything yet — list the FAIL and RISK items most serious first so we can fix them cleanly one by one.
 ```

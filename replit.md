@@ -7,7 +7,7 @@ This repository is the **IT ZONE PLUS (Hashemite University)** starter kit for t
 - **Team rule:** Maximum 3 registered builders per team. Keep explanations clear for mixed-experience students using Replit for the first time.
 - **Core rule:** Write the spec first, break it into tiny steps second, build one task at a time third, and review before moving on.
 
-For this Downtown Amman game, use the approved `docs/spec.md` for project decisions and `docs/plan.md` for task order. Apply the gameplay exceptions in `game-development` only within approved scope. If instructions conflict, pause and resolve them with the team. Keep all approval and security rules. Reuse existing code, assets and data.
+For this Downtown Amman game, use the approved `docs/spec.md` for project decisions and `docs/plan.md` for task order. Apply the gameplay exceptions in `game-development` only within approved scope. If instructions conflict, pause and resolve them with the team. Keep all approval and security rules. Reuse existing code, assets and data. Generic examples are reference only, not requirements. Unit Lead Gate 1 (spec) and Gate 2 (plan) precede implementation; milestone Review Gates are separate. Do not treat a draft or a Pending feature decision as approval.
 
 ## Mandatory Working Rules on Replit
 1. **Read files before acting:** Always read `AGENTS.md`, `docs/spec.md`, and `docs/plan.md` before writing code. Also check `docs/review-log.md` during improvement passes.

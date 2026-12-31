@@ -81,7 +81,7 @@ fi
 
 echo
 if [ "$fail" -eq 0 ]; then
-  echo "GREEN. Next: test your published Replit URL on a phone in incognito mode."
+  echo "GREEN for these automated checks only. Follow CHECKS.md and docs/security.md for the current stage; this does not prove gameplay or publishing readiness."
 else
   echo "RED. Fix the FAIL lines above, then run: bash check.sh"
   exit 1

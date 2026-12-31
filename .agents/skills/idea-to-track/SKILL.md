@@ -26,12 +26,12 @@ Ask **at most 4 numbered, plain-word questions** and wait for the team's answers
 
 ## Step 3: Ruthless 2-Week Scope Cutter
 Once the team answers:
-- Propose **at least 4 tempting features to CUT** and list under **"Not in version one"** (for example: full user accounts, admin dashboards, payments, real-time chat, mobile app stores, 3D graphics, multi-city rollout).
+- Propose **at least 4 tempting features to CUT** and list under **"Not in version one"**. For this game use the agreed scope cuts; do not propose removing approved accounts, Babylon.js or simple multiplayer merely because generic examples omit them.
 - Explain in one line why cutting them helps them reach real Jordanian users faster.
 
 ## Step 4: Draft `docs/spec.md`
 Only after the team confirms your summary, fill in `docs/spec.md` using the existing sections:
-- Keep it under one page and preserve the team's own words.
+- Keep numbered template sections concise and preserve the team's own words. Retain the detailed game appendix and approved requirements; do not delete them to fit one page. Ask the Unit Lead to confirm the format.
 - Keep ONLY one track checked.
 - Leave `[FILL IN FROM BUILD LOCAL RULES]` if the team has not entered their official track validation number yet, and mark any remaining assumption with `[GUESS]`.
 - End by telling the team to run the `spec-review` skill and show `docs/spec.md` to their Unit Lead before planning tasks.

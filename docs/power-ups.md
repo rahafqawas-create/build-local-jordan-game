@@ -1,18 +1,19 @@
 # Power-Ups: Replit Agent Skills & Safe Tools
 
-This starter kit comes pre-loaded with **21 Replit Agent Skills** inside `.agents/skills/`. Replit Agent discovers them automatically — you can also trigger any skill manually in Agent chat by typing `/` (or `+`) or writing *"Use the `skill-name` skill..."*.
+This starter kit comes pre-loaded with **22 Replit Agent Skills** inside `.agents/skills/`. Replit Agent discovers them automatically — you can also trigger any skill manually in Agent chat by typing `/` (or `+`) or writing *"Use the `skill-name` skill..."*.
 
 ---
 
-## Your 21 Built-In Skills
+## Your 22 Built-In Skills
 
 ### 1. Planning Your Idea (Days 1–3)
 - **`idea-to-track`**: Interviews your team to sharpen your idea, pick the best Build Local track, cut scope for 2 weeks, and draft `docs/spec.md`.
 - **`spec-review`**: Audits `docs/spec.md` for missing sections, `[GUESS]` marks, track fit, and validation readiness before any code is written.
 - **`sprint-plan`**: Breaks `docs/spec.md` into 3 clear milestones of 1-minute testable micro-tasks in `docs/plan.md`.
-- **`game-design`**: Designs a replayable, mobile-first Jordanian game loop, controls, scoring, and share card for the **Build a Game** track.
+- **`game-design`**: Designs a replayable, mobile-first Jordanian game loop, controls and approved feedback; share the live link, not scores for the **Build a Game** track.
 
 ### 2. Small-Step Building & Continuous Review (Days 3–13)
+- **`game-development`**: Implements and tests approved Babylon.js first-person gameplay, compatible assets, mobile input, multiplayer and server-authoritative persistence.
 - **`replit-workflow`**: Teaches Replit Plan Mode vs Build Mode, saving credits, Checkpoints/Rollback, Replit Secrets, and 3-builder teamwork.
 - **`one-task`**: Builds **exactly one** unticked micro-task from `docs/plan.md`, stops immediately, and gives a 30-second test checklist.
 - **`review-and-improve`**: Audits what you built against `docs/spec.md`, logs issues in `docs/review-log.md` (*Fix Now / Improve Next / Park*), and queues only the top 1–3 improvements.

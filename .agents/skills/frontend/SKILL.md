@@ -11,7 +11,7 @@ description: "Build or change what the user sees and clicks: pages, forms, butto
 3. Use semantic HTML: `<button>` for actions, `<a>` for links, `<label>` on every input, proper heading order (one `<h1>` per screen).
 
 ## Every Screen Has Four States
-Build all four, not just the happy path:
+Build all four for ordinary screens and applicable flows, not just the happy path. The continuous gameplay canvas/HUD uses relevant loading, error and recovery feedback rather than forcing four states on every individual gameplay control; follow game-development:
 1. **Empty:** Nothing here yet, plus a clear hint on what to do first.
 2. **Loading:** Clear visual indicator while data loads or submits.
 3. **Error:** Explains what went wrong in plain words (matching the product's language) and how to retry — never a raw technical code.

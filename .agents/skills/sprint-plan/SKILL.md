@@ -20,7 +20,7 @@ Wait for the team's agreement before setting up any new stack.
 
 ## Step 3: Draft 3 Milestones of Micro-Tasks
 Break the build into the 3 milestones in `docs/plan.md`:
-- **Milestone 1: Working Core Skeleton** — Test a simple 3D map, first-person movement and collision, simultaneous touch, one dressed animated model, two clients and reconnect, then a replayable supermarket round. Check hosting feasibility early. End with Review Gate 1 (review-and-improve) and discuss risks before expanding.
+- **Milestone 1: Working Core Skeleton** — Test a simple 3D map, first-person movement and collision, simultaneous touch, one dressed animated model, two clients and reconnect, then a replayable Souq Al-Sukar memory-challenge prototype using six varying target products and approved placeholder stores/products for the three-store concept. Check hosting feasibility early. End with Review Gate 1 (review-and-improve) and discuss risks before expanding.
 - **Milestone 2: Real Usage, Polish & Live Link** — Add approved accounts, persistence, dinar transactions, recognizable locations, products, restaurant, seating, audio and responsive menus with RTL where needed. Run launch and Review Gate 2, obtain publishing approval and log actual tester feedback in docs/validation.md.
 - **Milestone 3: Feedback & Submission** — Fix real issues first. Consider approved extras only if the core is stable and time remains, starting with cafe cards. Reserve time for ship-check and demo-pitch (two-minute video).
 

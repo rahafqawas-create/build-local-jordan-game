@@ -16,6 +16,6 @@ description: Review docs/spec.md before writing docs/plan.md or any code. Checks
    - **Section 6:** Lists at least 4 tempting features that will NOT be built in Version 1.
    - **Section 7:** Tone chosen, plus natural "Use" and "Never" words.
    - **Cleanliness:** No `[GUESS]` marks and no `...` lines left.
-3. Flag any hidden scope creep that could risk missing the **January 10** build deadline (e.g., complex auth, admin panels, payments, live maps, 3D engines, multiplayer).
+3. Flag any hidden scope creep that could risk missing the **January 10** build deadline (e.g., unapproved complex auth, admin panels, real-money payments, live maps or additional engines). Approved Babylon.js, accounts and simple multiplayer define this game; assess feasibility and propose cuts only for team approval, not automatic removal.
 4. Ask the team the **3 sharpest questions** that would most improve clarity or remove remaining `[GUESS]` marks. Wait for their answers.
 5. Only after they answer, rewrite `docs/spec.md` keeping their clear words, then remind them to show `docs/spec.md` to their Unit Lead (Gate 1) before running `sprint-plan`.

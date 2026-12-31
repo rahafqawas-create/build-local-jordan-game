@@ -18,7 +18,7 @@ Inspired by Hallmark (github.com/Nutlope/hallmark, MIT). For a deeper design pas
 1. All colors and fonts live as variables at the top of `style.css` (`:root`). No color codes anywhere else.
 2. One font for headings, one for text. At most two.
 3. One brand color plus neutrals. One accent for the main button only.
-4. One main action per screen, visible without scrolling on a laptop and a phone.
+4. One main action per ordinary menu/form screen, visible without scrolling on a laptop and a phone. The approved gameplay HUD is an exception: allow simultaneous fixed-position movement/look/action controls; follow game-development and responsive.
 5. About 80 words per screen. Cut before you shrink the text.
 6. Body text at least 16px, line height about 1.5, lines no wider than about 70 characters.
 7. Spacing from one scale (for example 4, 8, 16, 24, 40, 64). No random gaps.

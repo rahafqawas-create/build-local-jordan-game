@@ -30,6 +30,6 @@ Only add a backend if Section 4 of `docs/spec.md` explicitly requires shared sav
 3. Tell the team in 2 sentences how to test the flow in Replit Preview.
 
 ## Approved multiplayer
-- Hash passwords with an approved password hashing method. Protect sessions, authenticate connections and reconnects, check ownership per action and invalidate access on logout. Never broadcast emails or secrets.
+- Follow the approved same-origin Express server-side session design in the spec: PostgreSQL session store, opaque HttpOnly/Secure/SameSite cookie, session rotation, expiry, logout invalidation, CSRF protection and login rate limits. Hash passwords with Argon2id or scrypt if unavailable; exact dependencies and parameters require approval. Authenticate Socket.IO connections/reconnects and protected actions against the session; check ownership per action. Never broadcast emails or secrets.
 - Validate message types, size, values, movement bounds and frequency. Limit live updates separately from abuse-prone routes. Remove stale players on leave and prevent duplicate presence on reconnect.
 - Keep movement and animations transient. Isolate each player's challenges and conversations. Derive eligible rewards, prices and affordability on the server. Reject forged results, duplicate claims and invalid purchases. Test with two clients.
