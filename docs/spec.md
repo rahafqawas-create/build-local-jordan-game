@@ -5,18 +5,18 @@
 ## 0. Team & Track
 
 - **Product / Game Name:** `build-local-jordan-game` (temporary project identifier; final name Pending).
-- **Registered Builders (max 3):** Raneem (Game Design & Assets) and Rahaf (Technical Implementation), two Hashemite University teammates; official registration details Pending confirmation.
+- **Registered Builders (max 3):** Raneem (Game Design & Assets) and Rahaf (Technical Implementation), two Hashemite University teammates; official registration confirmation remains Pending external confirmation.
 - **Build Local Track (keep ONLY one):**
   - [x] Build a Game (replayable game rooted in Jordanian culture, language, or everyday life)
 - **Language & Direction:** Arabic RTL text/menus; natural Jordanian Arabic; fixed gameplay controls are not mirrored.
 
 ## 1. One Line
 
-Jordanian players who enjoy games and local culture explore a recognizable 3D Downtown Amman together, complete replayable challenges and experience local businesses so they can enjoy and rediscover the city through play.
+A Jordanian university student who enjoys gaming and exploration can discover Downtown Amman with friends, experience authentic local businesses, and enjoy replayable challenges. This is the primary user persona, not a restriction on the wider audience.
 
 ## 2. The First Screen (or Core Game Loop)
 
-A new player opens the mobile-first browser game and is presented with a simple Arabic registration/login flow; the exact first-screen visual design is Pending. After registration the player chooses a fully dressed avatar; returning players log in and restore their saved appearance and dinar balance without repeating onboarding. Players enter near the Roman Theater and freely explore in first person with simultaneous landscape touch controls or desktop keyboard/mouse. They can interact with NPCs and local venues, including the Souq Al-Sukar memory challenge across three fixed stores with six varying target products and the Hashem Restaurant experience. After a challenge or visit, they can continue exploring; no forced whole-game timer or restart.
+The first screen presents a simple Arabic login or registration flow. New players choose their avatar and enter the world near the Roman Theater; returning players log in and restore their saved appearance and dinar balance. The core gameplay loop is: Explore → Interact → Complete challenges → Earn or spend virtual JD → Continue exploring. Challenges include the Souq Al-Sukar Memory Challenge across three fixed stores with six changing target products, and the Hashem Restaurant experience. There is no mandatory game timer or forced whole-game restart; the Section 3 usability criterion is measured after entering the playable world.
 
 ## 3. Done Looks Like (Version 1 Test)
 
@@ -33,9 +33,9 @@ This confirmed usability criterion complements the full P0 acceptance criteria i
 
 ## 5. User Validation Plan (Real Users in Jordan)
 
-- **Official Build Local track validation target:** Pending verification with Unit Lead; the first-ten recruitment goal is not claimed as the official competition target.
+- **Official Build Local track validation target:** Pending external confirmation; the first-ten recruitment goal is not claimed as the official competition target. Official registration confirmation and Unit Lead approval also remain pending external confirmation.
 - **Who are our first 10 real testers?** A mixed group of university students, friends and family in Jordan (confirmed recruitment group); actual participants are not yet confirmed. Use anonymous tester labels; do not publish personal contact details.
-- **How will we put the live Replit link in their hands by Day 7?** Prepare invitations and recruit the group by January 6; target sharing the verified public Replit link on January 7 through direct messages or existing permitted contacts, subject to deployment approval and P0/security checks. This follows the daily release schedule; confirm the instructor's day-count expectations with the lead. The proposed delivery channel is not a claim that invitations have already been sent.
+- **How will we put the live Replit link in their hands by Day 7?** The current working proposal is to prepare invitations and recruit the group by January 6, then target sharing the verified public Replit link on January 7 through direct messages or existing permitted contacts, subject to external confirmation of official dates, deployment approval and P0/security checks. These dates and the proposed delivery channel are not confirmed official requirements or a claim that invitations have already been sent.
 - Ask testers to complete the Section 3 interaction without guidance, then observe further core gameplay as appropriate; record actual results and anonymous friction points in `docs/validation.md`.
 
 ## 6. Not in Version One (Strict Scope Cuts)
