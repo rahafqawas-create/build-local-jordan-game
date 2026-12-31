@@ -2,7 +2,7 @@
 
 After `docs/spec.md` passes `spec-review`, use `sprint-plan` with **Prompt 2A** from `docs/prompts.md` in Replit Plan Mode to propose the plan. After team approval, use **Prompt 2B** in Build Mode to save only the plan.
 
-**Status:** Approved v0.4 — team and Unit Lead Gate 2 approval confirmed 31 December 2026; team and Unit Lead Gate 1 approval for `docs/spec.md` also confirmed on that date. Technology stack, server-side session authentication and currency-only gameplay persistence were approved Dec 31, 2026. Raneem confirmed the three-store Souq Al-Sukar challenge with six varying target products, the mixed tester recruitment group and the first-minute interaction criterion on Dec 31, 2026. All 45 implementation task checkboxes remain unchecked; no implementation task is reported complete. Feature-specific Pending decisions remain gates for their dependent tasks.
+**Status:** Approved v0.4 — team and Unit Lead Gate 2 approval confirmed 31 December 2026; team and Unit Lead Gate 1 approval for `docs/spec.md` also confirmed on that date. Technology stack, server-side session authentication and currency-only gameplay persistence were approved Dec 31, 2026. Raneem confirmed the three-store Souq Al-Sukar challenge with six varying target products, the mixed tester recruitment group and the first-minute interaction criterion on Dec 31, 2026. Three of 45 implementation task checkboxes are checked (Tasks 1.1, 1.2 and 1.3); 42 remain unchecked. Feature-specific Pending decisions remain gates for their dependent tasks.
 
 **Basis:** Existing customized `docs/plan.md` template, `Jordan_Game_Master_Handoff.md`, and approved `docs/spec.md` v0.4 (including Arabic RTL, mobile landscape, WASD/mouse/Space/Shift/E), and the daily release schedule as a coordination reference. The v0.4 specification restores the original template structure and received team and Unit Lead Gate 1 approval on 31 December 2026. This revision is based on the uploaded team repository snapshot, not a live repository or Replit inspection.
 
@@ -60,7 +60,7 @@ Use temporary primitives and test data, not final map art. Temporary multiplayer
 
 - [x] Task 1.1: Initialize the approved Babylon.js browser scene, canvas, camera, light and render loop. **Owner:** T. **Depends:** approval gates. *(Test: placeholder ground/cube renders on desktop and phone without blocking console errors.)*
 - [x] Task 1.2: Build a compact graybox street, room, doorway, obstacle and placeholder spawn. **Owner:** T; R supplies rough layout. **Depends:** 1.1. *(Test: the graybox is visible with clearly identified spawn and test locations.)*
-- [ ] Task 1.3: Implement first-person keyboard movement and mouse look. **Owner:** T. **Depends:** 1.2. *(Test: WASD moves in the expected directions; mouse looks horizontally/vertically.)*
+- [x] Task 1.3: Implement first-person keyboard movement and mouse look. **Owner:** T. **Depends:** 1.2. *(Test: WASD moves in the expected directions; mouse looks horizontally/vertically.)*
 - [ ] Task 1.4: Add unlimited Shift running. **Owner:** T. **Depends:** 1.3. *(Test: holding Shift increases movement speed; releasing restores walking; no stamina limit.)*
 - [ ] Task 1.5: Add grounded Space jump with Babylon.js built-in gravity and landing. **Owner:** T. **Depends:** 1.3. *(Test: repeated Space in midair cannot double-jump; character lands.)*
 - [ ] Task 1.6: Enable Babylon.js built-in solid world collisions and map boundaries. **Owner:** T. **Depends:** 1.2, 1.5. *(Test: wall/obstacle/boundary cannot be crossed; valid doorway remains passable.)*
