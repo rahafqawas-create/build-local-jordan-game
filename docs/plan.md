@@ -59,7 +59,7 @@ The Unit Lead Gate 1/2 approvals (spec/plan, before implementation) are distinct
 Use temporary primitives and test data, not final map art. Temporary multiplayer identities and simulated challenge feedback are prototype-only, not final accounts or authoritative currency.
 
 - [x] Task 1.1: Initialize the approved Babylon.js browser scene, canvas, camera, light and render loop. **Owner:** T. **Depends:** approval gates. *(Test: placeholder ground/cube renders on desktop and phone without blocking console errors.)*
-- [ ] Task 1.2: Build a compact graybox street, room, doorway, obstacle and placeholder spawn. **Owner:** T; R supplies rough layout. **Depends:** 1.1. *(Test: the graybox is visible with clearly identified spawn and test locations.)*
+- [x] Task 1.2: Build a compact graybox street, room, doorway, obstacle and placeholder spawn. **Owner:** T; R supplies rough layout. **Depends:** 1.1. *(Test: the graybox is visible with clearly identified spawn and test locations.)*
 - [ ] Task 1.3: Implement first-person keyboard movement and mouse look. **Owner:** T. **Depends:** 1.2. *(Test: WASD moves in the expected directions; mouse looks horizontally/vertically.)*
 - [ ] Task 1.4: Add unlimited Shift running. **Owner:** T. **Depends:** 1.3. *(Test: holding Shift increases movement speed; releasing restores walking; no stamina limit.)*
 - [ ] Task 1.5: Add grounded Space jump with Babylon.js built-in gravity and landing. **Owner:** T. **Depends:** 1.3. *(Test: repeated Space in midair cannot double-jump; character lands.)*
