@@ -76,7 +76,7 @@ function createMapLabels(map, scene, camera) {
   return function placeLabels() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const transform = camera.getViewMatrix(true).multiply(camera.getProjectionMatrix(true));
+    const transform = camera.getViewMatrix().multiply(camera.getProjectionMatrix());
     const viewport = new BABYLON.Viewport(0, 0, width, height);
     const project = (x, y, z) => BABYLON.Vector3.Project(
       new BABYLON.Vector3(x, y, z), BABYLON.Matrix.IdentityReadOnly, transform, viewport);
@@ -138,6 +138,8 @@ if (!canvas || !sceneStatus || !window.BABYLON || !window.MAP_DATA || !window.bu
     camera.minZ = 5;
     camera.maxZ = 2000;
     camera.fov = 0.5;
+    camera.pinchDeltaPercentage = 0.01;
+    camera.attachControl(canvas, true);
 
     const ambientLight = new BABYLON.HemisphericLight(
       "ambientLight",
@@ -158,6 +160,7 @@ if (!canvas || !sceneStatus || !window.BABYLON || !window.MAP_DATA || !window.bu
       placeLabels();
     };
     resize();
+    camera.onViewMatrixChangedObservable.add(placeLabels);
     window.addEventListener("resize", resize);
     window.addEventListener("orientationchange", resize);
     if ("ResizeObserver" in window) {
