@@ -1,8 +1,8 @@
-# Game Specification — Draft v0.1
+# Game Specification — Draft v0.3
 
-**Status:** Pending team review; not approved for gameplay implementation.
+**Status:** Technology stack, server-side session authentication and currency-only gameplay persistence approved (Dec 31, 2026); remaining specification decisions and overall team review Pending. Not approved for gameplay implementation.
 
-**Basis:** Jordan_Game_Master_Handoff.md and subsequent confirmed decisions on Arabic RTL, mobile landscape and desktop controls. The customized repository template was not available for inspection; this standalone draft must be reconciled with its existing headings and required fields before replacing the repository file.
+**Basis:** Jordan_Game_Master_Handoff.md and subsequent confirmed decisions on Arabic RTL, mobile landscape and desktop controls, plus the team-approved technology stack, technical requirements, server-side session authentication and clarified persistence scope (Dec 31, 2026). The customized repository template was not available for inspection; this standalone draft must be reconciled with its existing headings and required fields before replacing the repository file.
 
 ## 1. Project overview
 
@@ -48,12 +48,12 @@ The shared world remains available after a mini-game. Players explore freely, ea
 
 **FR-03 Accounts and persistence**
 - Register using email, username and password; unique identifiers, secure login and logout in Settings. No forced email verification for initial MVP.
-- Persist private player profile, avatar, virtual balance and approved progress in a database. Restore saved data across sessions/devices. Guest identities are prototype-only, not a substitute for final accounts.
-- Temporary movement/orientation/animation state is distinct from persistent account data. localStorage may hold device preferences only, not authoritative progress or money.
+- Persist private account/profile data, authentication sessions, selected avatar appearance (existing profile requirement) and virtual JD balance in Replit PostgreSQL. The balance is the only persistent gameplay progression value in the current P0 scope. No separate level, XP, achievement, mission-progress or item-inventory system is required. Restore account appearance and balance across sessions/devices. Guest identities are prototype-only, not a substitute for final accounts. Minimal technical records needed to enforce transaction integrity and prevent duplicate rewards are permitted; these are not player inventory or progression features.
+- Temporary movement/orientation/animation state is distinct from persistent account data. localStorage may hold device preferences only, not authoritative account data, session tokens or money.
 
 **FR-04 Real-time multiplayer**
 - Shared world; show other players' usernames, positions, orientations, movement and relevant animations. Usernames initially visible.
-- Basic join, leave and reconnect handling; independent NPC conversations and challenge sessions. Players can pass through each other.
+- Basic join, leave and reconnect handling using Socket.IO; authenticate production connections and validate multiplayer actions and game results on the server; independent NPC conversations and challenge sessions. Players can pass through each other.
 - Practical player limit and detailed disconnect/reconnect rules Pending; verify with at least two independent clients.
 
 **FR-05 Avatars and animation**
@@ -67,7 +67,7 @@ The shared world remains available after a mini-game. Players explore freely, ea
 
 **FR-07 Memory challenge**
 - First required complete mini-game: memorize recognizable products, search 3D shelves/venues, look at and collect eligible objects using interaction control, automatically add to temporary basket, finish, receive correctness feedback and eligible virtual JD reward, replay.
-- Independent challenge state per player; no physical carrying or permanent inventory. Validate rewards and prevent duplicate claims for a single completion.
+- Independent transient challenge state per player; no physical carrying or permanent inventory. Collected products and the basket exist only for the challenge, are cleared for a new round and are not saved to PostgreSQL as player-owned items or restored across login sessions. Detailed live reconnect behavior remains Pending. Validate challenge completion/results and rewards server-side; reject forged results and prevent duplicate claims for a single completion.
 - Baseline in Handoff: single supermarket. Later design proposal: Souq Memory Challenge with three fixed shops, six target products varying between rounds and limited collection time. Final venue and adoption of proposal **Pending team confirmation**; do not implement venue-specific assumptions.
 - Pending: products, distribution/list size, memorization and collection durations, scoring, completion, wrong/missing items, replay and reward rules.
 
@@ -78,12 +78,12 @@ The shared world remains available after a mini-game. Players explore freely, ea
 
 **FR-09 Economy**
 - Virtual Jordanian dinar (JD), initial balance, rewards from approved mini-games, purchases at approved venues. Authoritative monetary values in integer fils.
-- Persist balances; validate purchases and rewards server-side, reject insufficient funds and duplicate reward claims. No real money, trading or loans.
+- Persist balances in integer fils; validate purchases and rewards server-side, reject insufficient funds and duplicate reward claims. No persistent ownership of collected products or purchased food/drinks; retain only the balance and any minimal technical transaction-integrity records required for correctness. No real money, trading or loans.
 - Starting balance, reward amounts, scoring conditions, repeat rewards and purchase effects Pending.
 
 **FR-10 Interface and audio**
 - Arabic interface and RTL text/menus, natural Jordanian dialect. Do not mirror camera, movement or fixed HUD controls. HUD includes balance, Settings and gameplay controls; no health/stamina bar. Visual identity and detailed layout Pending.
-- Permitted prerecorded NPC replies, shopkeeper calls, Downtown/market/restaurant ambience, walk/run footsteps and collection/UI/payment/reward feedback. Localized audio where practical; mute/volume settings. No background music or real-time AI voice generation.
+- Permitted prerecorded NPC replies, shopkeeper calls, Downtown/market/restaurant ambience, walk/run footsteps and collection/UI/payment/reward feedback. Use Babylon.js Audio or the Web Audio API for spatial audio, environmental sounds, NPC voices, footsteps and interaction feedback; positional sources where practical; mute/volume settings. No background music or real-time AI voice generation.
 - Audio scripts, triggers, asset permissions and subtitle behavior Pending.
 
 ### P1 — Should Have (after stable P0)
@@ -101,16 +101,16 @@ The shared world remains available after a mini-game. Players explore freely, ea
 
 ### Out of scope
 
-Other tourism regions/cities; drivable vehicles or traffic simulation; moving pedestrian NPCs; advanced physics carrying/cooking; dynamic weather/day-night; persistent product inventory; purchasable clothing or image-to-clothing uploads; unrestricted global text chat, voice chat, friend systems or complex matchmaking; global leaderboards, WhatsApp score sharing, background music, real-money payments, generative gameplay AI; superseded impostor, horror, mission-race and parkour concepts.
+Other tourism regions/cities; drivable vehicles or traffic simulation; moving pedestrian NPCs; advanced physics carrying/cooking; dynamic weather/day-night; persistent product inventory or separate P0 gameplay progression (levels, XP, achievements, mission history); purchasable clothing or image-to-clothing uploads; unrestricted global text chat, voice chat, friend systems or complex matchmaking; global leaderboards, WhatsApp score sharing, background music, real-money payments, generative gameplay AI; superseded impostor, horror, mission-race and parkour concepts.
 
 ## 4. Non-functional requirements
 
 - **Compatibility and usability:** Mobile-first landscape browser experience and desktop keyboard/mouse; readable Arabic RTL, simultaneous touch input, minimal onboarding and clear feedback.
-- **Performance:** Lightweight low-poly assets, textures, simple collisions and lighting; reuse meshes/materials/animations. Verify actual device loading, responsiveness and stable rendering. Numeric FPS, latency, loading and concurrency targets Pending prototype measurements.
-- **Security:** Safe password hashing, protected sessions/routes, input validation, authorization and ownership checks, parameterized database queries where applicable, server-only secrets, server-authoritative purchases/rewards. Never expose credentials or weaken checks to ship.
+- **Performance:** Prioritize smooth mobile and desktop gameplay. Lightweight low-poly assets, textures, simple collisions and lighting; reuse meshes/materials/animations, load assets efficiently and bound network update frequency. Verify actual device loading, FPS, responsiveness and stable rendering on representative devices. Numeric FPS, latency, loading and concurrency targets Pending prototype measurements.
+- **Security:** Safe password hashing, protected sessions/routes, input validation, authorization and ownership checks, parameterized database queries where applicable, server-only secrets, server-authoritative balances, purchases, rewards and multiplayer game results. Never expose credentials or weaken checks to ship.
 - **Privacy:** Minimal personal data; use fake development data, keep contact details and unconsented recordings out of public repository and logs.
 - **Maintainability:** Separate configurable content (products, menus, prices, dialogue, locations, assets, game settings) from gameplay logic; reuse existing systems and avoid redundant code and unnecessary dependencies. Changes to configurable values still require verification.
-- **Reliability:** Handle join/leave/reconnect and failed operations without corrupting saved progress or granting duplicate rewards. Detailed behavior Pending.
+- **Reliability:** Handle join/leave/reconnect and failed operations without corrupting the saved balance or granting duplicate rewards. Detailed behavior Pending.
 - **Authenticity and licensing:** Use original or authorized assets, business references and recordings; verify licenses, attribution, distribution rights and actual model/rig compatibility. No copying protected game UI/content.
 
 ## 5. Acceptance criteria (future tests; none executed)
@@ -123,18 +123,22 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 | AC-04 | Two independent clients see each other's usernames, position, orientation and animations; join/leave/reconnect behave according to approved rules. |
 | AC-05 | Avatar remains dressed; required animation transitions and sitting work on compatible assets; saved appearance restores. |
 | AC-06 | Two players interact with the same NPC independently; correct choices and replies play without interfering with the other player's dialogue. |
-| AC-07 | Memory challenge supports correct, incorrect and incomplete outcomes under approved rules; collection, feedback, replay and eligible reward work; one completion cannot be claimed twice. |
+| AC-07 | Memory challenge supports correct, incorrect and incomplete outcomes under approved rules; collection, feedback, replay and eligible reward work; one completion cannot be claimed twice; a new round starts with an empty basket and signing in again does not restore collected products. |
 | AC-08 | Hashem menu shows approved items/prices; valid purchase updates balance, invalid or unaffordable purchase is rejected; confirmation and seating work for independent players. |
-| AC-09 | Saved balance and avatar restore on another device; unauthorized access, price tampering and duplicate rewards are rejected. |
-| AC-10 | Arabic RTL menus and HUD are readable without reversing movement or camera; audio triggers correctly and mute/volume settings work. |
+| AC-09 | Saved balance and avatar restore on another device; unauthorized access, forged game results, balance/price tampering and duplicate rewards are rejected; expired or logged-out sessions cannot access protected routes or multiplayer. |
+| AC-10 | Arabic RTL menus and HUD are readable without reversing movement or camera; audio triggers correctly, spatial sources respond to listener position where applicable, and mute/volume settings work; no background music. |
 | AC-11 | Representative mobile and desktop devices complete core flows without blocking errors or crashes; measurable performance targets to be agreed and tested. |
-| AC-12 | If included, café participants can start, complete synchronized valid turns, handle departure under approved rules and return to café; rewards cannot duplicate. Other included optional features receive explicit criteria before implementation. |
+| AC-12 | If included, café participants can start, complete server-validated synchronized turns/results, handle departure under approved rules and return to café; rewards cannot duplicate. Other included optional features receive explicit criteria before implementation. |
 
 ## 6. Technical constraints (confirmed only)
 
-- Babylon.js, HTML, CSS and JavaScript; browser rendering, secure accounts, real-time multiplayer and database-backed persistence required.
-- No Next.js, unapproved frameworks, external gameplay APIs/AI keys, paid libraries or integrations; no separate advanced physics engine without approval.
-- Detailed architecture, backend/networking/authentication choices, database technology/schema, dependencies, hosting configuration, implementation tasks and scheduling are deferred to development planning. Do not interpret candidate technologies as approved selections.
+- **Approved stack:** Babylon.js for 3D rendering, scene management and character animations; HTML, CSS and JavaScript frontend; Node.js backend runtime; Express.js backend framework; Socket.IO real-time synchronization; Replit PostgreSQL for persistent accounts, sessions, avatar appearance and integer-fils balance; no permanent item inventory or separate gameplay progression in P0; GLB/glTF assets (GLB preferred); Babylon.js built-in collisions and gravity for basic movement; GitHub version control.
+- **Audio:** Babylon.js Audio or Web Audio API; select the simpler suitable option at the approved audio task. No background music.
+- **Authentication:** Secure registration, login and session management are required. Approved approach: same-origin Express server-side sessions backed by PostgreSQL, using an opaque session ID in an HttpOnly, Secure (HTTPS), SameSite cookie; rotate the session on login, expire and invalidate it server-side on logout, apply CSRF protection and login rate limits, and validate the same session on Socket.IO connections and protected actions. Hash passwords with Argon2id where supported, or scrypt if Argon2id is unavailable; use unique salts and reviewed cost settings. Prefer maintained session middleware and a compatible PostgreSQL store (e.g. express-session with a PostgreSQL adapter), subject to dependency approval. Never store session tokens in localStorage.
+- **Server authority:** Validate balances, rewards, purchases and multiplayer game results on the server. Derive outcomes and prices from trusted server-side state/rules, not client claims; preserve integer fils, ownership checks and duplicate prevention. Keep transient motion out of per-frame database writes.
+- No separate physics engine, React, Next.js, unnecessary dependencies, unapproved frameworks, external gameplay APIs/AI keys, paid libraries or integrations without explicit approval. Do not install or implement any technology before its development task is approved.
+- Detailed architecture, database schema, exact authentication libraries, hashing parameters, session lifetime and dependencies, audio API selection, hosting configuration, implementation tasks and scheduling remain subject to development planning and approval. Keep implementation simple, modular and credit-efficient.
+- Authentication design references: [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [OWASP Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [OWASP CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 
 ## 7. User validation and delivery
 
@@ -156,10 +160,11 @@ Other tourism regions/cities; drivable vehicles or traffic simulation; moving pe
 | UI | HUD layout, targeting indicator, detailed settings/onboarding presentation, subtitle behavior. |
 | Audio | Scripts, recordings, licenses/permissions, triggers and asset selection. |
 | Multiplayer | Practical capacity, detailed reconnect/disconnect and session presentation. |
-| P1/P2 | Café location/rules/player count/start/leave conditions, quick chat phrases, passport stamp rules, optional feature inclusion. |
+| P1/P2 | Café location/rules/player count/start/leave conditions, quick chat phrases, passport stamp rules and any future passport persistence (not part of P0), optional feature inclusion. |
 | Validation | Representative devices, measurable performance and first-minute targets, tester recruitment and official competition rules. |
-| Planning | Detailed architecture, database schema, implementation tasks, scheduling and deployment feasibility. |
+| Authentication | Server-side session approach approved; confirm compatible libraries, hashing parameters, session lifetime and required dependency approval before implementation. |
+| Planning | Detailed architecture, database schema, audio API selection, implementation tasks, scheduling and deployment feasibility (stack already approved). |
 
 ## 9. Review and approval
 
-Draft only. Reconcile this document with the actual customized docs/spec.md template, AGENTS.md, replit.md, docs/prompts.md and relevant specification skills before adopting it in the repository. Resolve critical Pending decisions before implementing dependent features. Obtain team approval before finalizing the specification or proceeding to the approved development plan. No gameplay implementation or tests have been performed as part of this draft.
+Draft only. Reconcile this document with the actual customized docs/spec.md template, AGENTS.md, replit.md, docs/prompts.md and relevant specification skills before adopting it in the repository. Resolve critical Pending decisions before implementing dependent features, including remaining authentication implementation details and game-specific rules. The approved stack does not authorize implementation. Obtain team approval before finalizing the specification or proceeding to the approved development plan. No gameplay implementation or tests have been performed as part of this draft.
