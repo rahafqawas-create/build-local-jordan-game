@@ -1,0 +1,1 @@
+- [check.sh false alarm](check-script-cache.md) — secret FAIL pointing only at .cache/ is platform data; verify on a clean copy

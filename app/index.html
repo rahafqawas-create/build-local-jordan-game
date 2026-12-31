@@ -10,10 +10,14 @@
 <body>
   <main>
     <h1 id="headline">Your Replit starter works.</h1>
-    <p id="sub">A placeholder cube and ground are rendered in this Babylon.js scene.</p>
+    <p id="sub">Temporary overview of the Downtown Amman graybox map (provisional layout, north is up).</p>
     <section class="scene-panel" aria-label="Babylon.js scene preview">
-      <canvas id="renderCanvas" aria-label="3D scene with a ground and placeholder cube"></canvas>
+      <div class="scene-view">
+        <canvas id="renderCanvas" aria-label="Overview of the Downtown Amman graybox map. Places are listed below the map."></canvas>
+        <div id="mapLabels" aria-hidden="true"></div>
+      </div>
       <p id="sceneStatus" role="status" aria-live="polite"></p>
+      <ul id="mapLegend" aria-label="Map legend"></ul>
     </section>
     <form id="form">
       <label for="name">Team or builder name</label>
@@ -23,6 +27,8 @@
     <p id="message" aria-live="polite"></p>
   </main>
   <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="map-data.js"></script>
+  <script src="map.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

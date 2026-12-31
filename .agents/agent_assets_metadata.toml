@@ -1,0 +1,30 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "2GZwoRGidf9cCcB26y2VZ"
+uri = "file://screenshots/graybox-overview-desktop.png"
+type = "image"
+title = "Graybox map overview (desktop)"
+description = "For Raneem and Rahaf's design review. Provisional layout, north is up."
+logical_id = "10675377-3ec1-47f4-96a0-7535f1ba5bc9"
+content_hash = "sha256:2c87c605b81adb38396ad994f60ef82490468dc277bccbd5dc451036edcc19ea"
+size = 169397
+mtime_ms = 1798748806711
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:122ee492-508c-4b69-a276-5dae6b4205fe/10675377-3ec1-47f4-96a0-7535f1ba5bc9/08366196-c2ba-4a3d-98fe-be211ccb7176"
+storage_version_token = "1798748843374777"
+content_type = "image/png"
+
+[[outputs]]
+id = "Kdaxmm8LbBKmcCSLvF6S7"
+uri = "file://screenshots/graybox-overview-phone-390.png"
+type = "image"
+title = "Graybox map overview (390px phone)"
+description = "Emulated phone width, not a physical phone."
+logical_id = "56d3aa5f-d343-4f91-a148-52d8ab04748e"
+content_hash = "sha256:fc5e93646a76fb70fea87a38846662f264dcccad3ff6320a758111c700b52c98"
+size = 210326
+mtime_ms = 1798748815987
+storage_uri = "gcs://replit-rams-assets-pike/rams/assets/repl:122ee492-508c-4b69-a276-5dae6b4205fe/56d3aa5f-d343-4f91-a148-52d8ab04748e/b20139fc-e382-4f45-b807-73ea9c87b246"
+storage_version_token = "1798748844677440"
+content_type = "image/png"
