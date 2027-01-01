@@ -174,6 +174,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     let showingOverview = false;
     const lookSensitivity = 0.002;
     const walkSpeed = 5;
+    const runSpeedMultiplier = 1.5; // Provisional until the team approves a speed.
     const clearMovement = () => pressedKeys.clear();
 
     const updateMode = () => {
@@ -194,7 +195,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
         controlHint.textContent = "Map review is active. Return to first person to walk around.";
         sceneStatus.textContent = "";
       } else {
-        controlHint.textContent = "Click the scene, then use WASD to move. Move the mouse to look; press Esc to release it.";
+        controlHint.textContent = "Click the scene, use WASD to move, and hold Shift to run. Move the mouse to look; press Esc to release it.";
         sceneStatus.textContent = "Click the scene to capture the mouse for looking around.";
       }
       clearMovement();
@@ -253,7 +254,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       const key = event.key.toLowerCase();
       const gameplayFocused = !showingOverview &&
         (document.pointerLockElement === canvas || document.activeElement === canvas);
-      if (!gameplayFocused || !movementKeys.has(key)) return;
+      if (!gameplayFocused || (!movementKeys.has(key) && key !== "shift")) return;
       event.preventDefault();
       pressedKeys.add(key);
     });
@@ -262,6 +263,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       pressedKeys.delete(event.key.toLowerCase());
     });
 
+    canvas.addEventListener("blur", clearMovement);
     window.addEventListener("blur", clearMovement);
     updateMode();
 
@@ -285,7 +287,8 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       const sideways = Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       const length = Math.hypot(forward, sideways) || 1;
       const yaw = playerCamera.rotation.y;
-      const distance = walkSpeed * delta / length;
+      const speed = walkSpeed * (pressedKeys.has("shift") ? runSpeedMultiplier : 1);
+      const distance = speed * delta / length;
       playerCamera.position.x += (Math.sin(yaw) * forward + Math.cos(yaw) * sideways) * distance;
       playerCamera.position.z += (Math.cos(yaw) * forward - Math.sin(yaw) * sideways) * distance;
     });
