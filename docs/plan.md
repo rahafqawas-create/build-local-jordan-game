@@ -1,4 +1,62 @@
-# Sprint Plan — Build Local (IT ZONE PLUS)
+# Task 1.4 — Shift Running: Root Cause Investigation
+
+## Current Situation
+
+- WASD movement works perfectly.
+- The physical keyboard recognizes both Left Shift and Right Shift.
+- Holding Shift + W does not increase movement speed.
+- The previous correction changed Shift tracking to use event.code (ShiftLeft / ShiftRight), but the problem remains.
+- The current running multiplier is 1.5×.
+
+## Objective
+
+Identify the actual reason running does not work in the live Babylon.js game.
+
+## Investigation
+
+Inspect the complete input-to-movement pipeline:
+
+1. Are keyboard keydown and keyup events received by the actual game canvas?
+2. Is Shift detected while Pointer Lock is active?
+3. Does the event handler store ShiftLeft and ShiftRight correctly?
+4. Does the running state remain active while W is held?
+5. Is the running condition actually reached inside the movement update loop?
+6. Is the 1.5× multiplier applied to the correct movement-speed variable?
+7. Is another movement calculation overwriting the running speed?
+8. Is Shift accidentally removed from the pressed-key set by another handler?
+9. Do blur, focus, pointer-lock or camera-switch handlers clear Shift unexpectedly?
+10. Are there duplicate keyboard event listeners or conflicting input handlers?
+
+## Important Diagnostic Requirement
+
+Trace the actual execution path from:
+
+Physical keyboard → Browser keyboard event → Input state → Running condition → Movement speed → Frame displacement.
+
+Identify exactly where the running state stops working.
+
+If automated checks cannot reproduce real keyboard input, clearly state that limitation.
+
+## Safety Rules
+
+- Inspection only. Do not modify files.
+- Do not rewrite the movement system.
+- Do not introduce another workaround.
+- Preserve the working WASD and mouse-look controls.
+- Do not change the running multiplier.
+- Do not modify documentation or task statuses.
+- Do not commit or push anything.
+
+## Final Report
+
+Explain:
+1. The exact root cause.
+2. The relevant code locations.
+3. Why the previous correction failed.
+4. The smallest recommended correction.
+5. How we can verify the correction in Preview.
+
+Stop and wait for approval before modifying code.# Sprint Plan — Build Local (IT ZONE PLUS)
 
 After `docs/spec.md` passes `spec-review`, use `sprint-plan` with **Prompt 2A** from `docs/prompts.md` in Replit Plan Mode to propose the plan. After team approval, use **Prompt 2B** in Build Mode to save only the plan.
 
