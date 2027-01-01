@@ -149,7 +149,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
 
     const playerCamera = new BABYLON.UniversalCamera(
       "playerCamera",
-      new BABYLON.Vector3(map.spawn.x, 1.7, map.spawn.z),
+      new BABYLON.Vector3(map.spawn.x, 1.7, map.spawn.z), // 1.7 = eye height
       scene
     );
     playerCamera.rotation.set(0, 0, 0);
@@ -177,6 +177,48 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     const runSpeedMultiplier = 1.5; // Provisional until the team approves a speed.
     const clearMovement = () => pressedKeys.clear();
 
+    // Jumping: Babylon's built-in collisions stop the fall on an invisible floor under the player.
+    // Only this floor is solid; walls and map boundaries are not (that is Task 1.6).
+    // scene.gravity holds the acceleration, applied per second so frame rate doesn't matter.
+    const eyeHeight = 1.7;
+    const jumpSpeed = 4.5; // Provisional: about a 1 m jump.
+    scene.gravity = new BABYLON.Vector3(0, -9.81, 0);
+    const jumpFloor = BABYLON.MeshBuilder.CreateGround("jumpFloor", { width: 10, height: 10 }, scene);
+    jumpFloor.isVisible = false;
+    jumpFloor.isPickable = false;
+    jumpFloor.checkCollisions = true;
+    const playerBody = new BABYLON.Mesh("playerBody", scene);
+    playerBody.ellipsoid = new BABYLON.Vector3(0.4, 0.85, 0.4);
+    let grounded = true;
+    let verticalSpeed = 0;
+    const jump = () => {
+      if (!grounded) return;
+      grounded = false;
+      verticalSpeed = jumpSpeed;
+    };
+    const updateJump = (delta) => {
+      if (grounded) return;
+      const rise = verticalSpeed * delta + 0.5 * scene.gravity.y * delta * delta;
+      verticalSpeed += scene.gravity.y * delta;
+      // The body's centre is half its height, so its bottom matches the feet.
+      const startY = playerCamera.position.y - eyeHeight / 2;
+      playerBody.position.set(playerCamera.position.x, startY, playerCamera.position.z);
+      jumpFloor.position.set(playerCamera.position.x, 0, playerCamera.position.z);
+      jumpFloor.computeWorldMatrix(true);
+      playerBody.computeWorldMatrix(true); // So the collision starts from this new spot.
+      playerBody.moveWithCollisions(new BABYLON.Vector3(0, rise, 0));
+      const moved = playerBody.position.y - startY;
+      // Babylon ignores tiny moves (as at the top of a jump), so also require floor height.
+      const atFloor = playerCamera.position.y + rise < eyeHeight + 0.02;
+      if (rise < 0 && atFloor && moved > rise + 0.0001) {
+        grounded = true;
+        verticalSpeed = 0;
+        playerCamera.position.y = eyeHeight;
+      } else {
+        playerCamera.position.y += moved;
+      }
+    };
+
     const updateMode = () => {
       scene.activeCamera = showingOverview ? overviewCamera : playerCamera;
       if (showingOverview) {
@@ -195,7 +237,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
         controlHint.textContent = "Map review is active. Return to first person to walk around.";
         sceneStatus.textContent = "";
       } else {
-        controlHint.textContent = "Click the scene, use WASD to move, and hold Shift to run. Move the mouse to look; press Esc to release it.";
+        controlHint.textContent = "Click the scene, use WASD to move, hold Shift to run, and press Space to jump. Move the mouse to look; press Esc to release it.";
         sceneStatus.textContent = "Click the scene to capture the mouse for looking around.";
       }
       clearMovement();
@@ -261,6 +303,11 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       const key = getInputKey(event);
       const gameplayFocused = !showingOverview &&
         (document.pointerLockElement === canvas || document.activeElement === canvas);
+      if (gameplayFocused && event.code === "Space") {
+        event.preventDefault(); // Stop the page from scrolling.
+        if (!event.repeat) jump();
+        return;
+      }
       if (!gameplayFocused || (!movementKeys.has(key) && !shiftKeys.has(key))) return;
       event.preventDefault();
       pressedKeys.add(key);
@@ -288,8 +335,9 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     }
 
     scene.onBeforeRenderObservable.add(() => {
-      if (showingOverview || pressedKeys.size === 0) return;
       const delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
+      updateJump(delta); // Runs even with no keys held, so a jump always lands.
+      if (showingOverview || pressedKeys.size === 0) return;
       const forward = Number(pressedKeys.has("w")) - Number(pressedKeys.has("s"));
       const sideways = Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       const length = Math.hypot(forward, sideways) || 1;
