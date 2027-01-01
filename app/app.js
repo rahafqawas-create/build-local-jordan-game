@@ -5,6 +5,7 @@ const sceneStatus = document.getElementById("sceneStatus");
 const overviewButton = document.getElementById("overviewButton");
 const controlHint = document.getElementById("controlHint");
 const mapLabels = document.getElementById("mapLabels");
+const inputDiagnosticOutput = document.getElementById("inputDiagnosticOutput");
 
 if (form && message) {
   form.addEventListener("submit", (event) => {
@@ -175,7 +176,48 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     const lookSensitivity = 0.002;
     const walkSpeed = 5;
     const runSpeedMultiplier = 1.5; // Provisional until the team approves a speed.
-    const clearMovement = () => pressedKeys.clear();
+    // TEMPORARY input diagnostics: remove this state, listeners and panel after investigation.
+    const diagnosticPhysicalKeys = new Set();
+    let diagnosticLastCode = "—";
+    let diagnosticLastEvent = "none";
+    let diagnosticLastPreventDefault = "—";
+    let diagnosticSpaceKeydownCount = 0;
+    let diagnosticSpacePreventDefault = "not tested";
+    let diagnosticAppliedSpeed = 0;
+    let diagnosticRunning = false;
+    const renderInputDiagnostics = () => {
+      if (!inputDiagnosticOutput) return;
+      const gameKeys = [...pressedKeys].sort();
+      const physicalKeys = [...diagnosticPhysicalKeys].sort();
+      const shiftHeld = shiftKeysForDiagnostics.some((key) => pressedKeys.has(key));
+      const status = [
+        `Last key: ${diagnosticLastEvent} ${diagnosticLastCode}`,
+        `Physical keys down: ${physicalKeys.join(", ") || "none"}`,
+        `Game keys down: ${gameKeys.join(", ") || "none"}`,
+        `Shift held by game: ${shiftHeld ? "yes" : "no"}`,
+        `Running active: ${diagnosticRunning ? "yes" : "no"}`,
+        `Movement speed applied: ${diagnosticAppliedSpeed.toFixed(1)} units/s`,
+        `Space keydown received: ${diagnosticSpaceKeydownCount > 0 ? `yes (${diagnosticSpaceKeydownCount})` : "no"}`,
+        `Space preventDefault: ${diagnosticSpacePreventDefault}`,
+        `Last event preventDefault: ${diagnosticLastPreventDefault}`,
+        `First-person mode: ${showingOverview ? "no" : "yes"}`,
+        `Pointer Lock: ${document.pointerLockElement === canvas ? "yes" : "no"}`
+      ].join("\n");
+      if (inputDiagnosticOutput.textContent !== status) inputDiagnosticOutput.textContent = status;
+    };
+    const shiftKeysForDiagnostics = ["shiftleft", "shiftright", "shift"];
+    const updateDiagnosticMovement = (running, speed) => {
+      if (diagnosticRunning === running && diagnosticAppliedSpeed === speed) return;
+      diagnosticRunning = running;
+      diagnosticAppliedSpeed = speed;
+      renderInputDiagnostics();
+    };
+    const clearMovement = () => {
+      pressedKeys.clear();
+      diagnosticPhysicalKeys.clear();
+      updateDiagnosticMovement(false, 0);
+      renderInputDiagnostics();
+    };
 
     // Jumping: Babylon's built-in collisions stop the fall on an invisible floor under the player.
     // Only this floor is solid; walls and map boundaries are not (that is Task 1.6).
@@ -245,6 +287,7 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
         document.exitPointerLock();
       }
       if (showingOverview) placeLabels();
+      renderInputDiagnostics();
     };
 
     overviewButton.addEventListener("click", () => {
@@ -317,6 +360,27 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       pressedKeys.delete(getInputKey(event));
     });
 
+    // TEMPORARY input diagnostics: observe after gameplay handlers so defaultPrevented is accurate.
+    document.addEventListener("keydown", (event) => {
+      diagnosticLastCode = event.code || "(empty)";
+      diagnosticLastEvent = "keydown";
+      diagnosticLastPreventDefault = event.defaultPrevented ? "yes" : "no";
+      diagnosticPhysicalKeys.add(event.code || event.key);
+      if (event.code === "Space") {
+        diagnosticSpaceKeydownCount += 1;
+        diagnosticSpacePreventDefault = event.defaultPrevented ? "yes" : "no";
+      }
+      renderInputDiagnostics();
+    });
+    document.addEventListener("keyup", (event) => {
+      diagnosticLastCode = event.code || "(empty)";
+      diagnosticLastEvent = "keyup";
+      diagnosticLastPreventDefault = event.defaultPrevented ? "yes" : "no";
+      diagnosticPhysicalKeys.delete(event.code || event.key);
+      renderInputDiagnostics();
+    });
+    document.addEventListener("pointerlockchange", renderInputDiagnostics);
+
     canvas.addEventListener("blur", clearMovement);
     window.addEventListener("blur", clearMovement);
     updateMode();
@@ -337,7 +401,10 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     scene.onBeforeRenderObservable.add(() => {
       const delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
       updateJump(delta); // Runs even with no keys held, so a jump always lands.
-      if (showingOverview || pressedKeys.size === 0) return;
+      if (showingOverview || pressedKeys.size === 0) {
+        updateDiagnosticMovement(false, 0);
+        return;
+      }
       const forward = Number(pressedKeys.has("w")) - Number(pressedKeys.has("s"));
       const sideways = Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       const length = Math.hypot(forward, sideways) || 1;
@@ -345,6 +412,8 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       const isRunning = pressedKeys.has("shift") ||
         pressedKeys.has("shiftleft") || pressedKeys.has("shiftright");
       const speed = walkSpeed * (isRunning ? runSpeedMultiplier : 1);
+      const hasMovementInput = forward !== 0 || sideways !== 0;
+      updateDiagnosticMovement(isRunning && hasMovementInput, hasMovementInput ? speed : 0);
       const distance = speed * delta / length;
       playerCamera.position.x += (Math.sin(yaw) * forward + Math.cos(yaw) * sideways) * distance;
       playerCamera.position.z += (Math.cos(yaw) * forward - Math.sin(yaw) * sideways) * distance;
