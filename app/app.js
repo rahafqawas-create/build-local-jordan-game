@@ -2,6 +2,9 @@ const form = document.getElementById("form");
 const message = document.getElementById("message");
 const canvas = document.getElementById("renderCanvas");
 const sceneStatus = document.getElementById("sceneStatus");
+const overviewButton = document.getElementById("overviewButton");
+const controlHint = document.getElementById("controlHint");
+const mapLabels = document.getElementById("mapLabels");
 
 if (form && message) {
   form.addEventListener("submit", (event) => {
@@ -115,10 +118,12 @@ function createMapLabels(map, scene, camera) {
 }
 
 function showSceneError() {
+  sceneStatus.classList.add("error");
   sceneStatus.textContent = "The 3D scene could not start. Reload the page to try again.";
 }
 
-if (!canvas || !sceneStatus || !window.BABYLON || !window.MAP_DATA || !window.buildGrayboxMap) {
+if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
+    !window.BABYLON || !window.MAP_DATA || !window.buildGrayboxMap) {
   if (sceneStatus) showSceneError();
 } else {
   try {
@@ -126,20 +131,35 @@ if (!canvas || !sceneStatus || !window.BABYLON || !window.MAP_DATA || !window.bu
     const scene = new BABYLON.Scene(engine);
     scene.clearColor = new BABYLON.Color4(0.91, 0.96, 0.96, 1);
 
-    // Temporary overview camera for reviewing the graybox map (no player controls yet).
-    const camera = new BABYLON.ArcRotateCamera(
-      "sceneCamera",
+    const map = window.MAP_DATA;
+
+    // Keep the overview camera available for reviewing the graybox map.
+    const overviewCamera = new BABYLON.ArcRotateCamera(
+      "overviewCamera",
       -Math.PI / 2,
       0.6,
       200,
       BABYLON.Vector3.Zero(),
       scene
     );
-    camera.minZ = 5;
-    camera.maxZ = 2000;
-    camera.fov = 0.5;
-    camera.pinchDeltaPercentage = 0.01;
-    camera.attachControl(canvas, true);
+    overviewCamera.minZ = 5;
+    overviewCamera.maxZ = 2000;
+    overviewCamera.fov = 0.5;
+    overviewCamera.pinchDeltaPercentage = 0.01;
+
+    const playerCamera = new BABYLON.UniversalCamera(
+      "playerCamera",
+      new BABYLON.Vector3(map.spawn.x, 1.7, map.spawn.z),
+      scene
+    );
+    playerCamera.rotation.set(0, 0, 0);
+    const theater = map.landmarks.find((landmark) => landmark.id === "roman_theater");
+    if (theater) {
+      playerCamera.rotation.y = Math.atan2(theater.x - map.spawn.x, theater.z - map.spawn.z);
+    }
+    playerCamera.minZ = 0.1;
+    playerCamera.fov = 1;
+    scene.activeCamera = playerCamera;
 
     const ambientLight = new BABYLON.HemisphericLight(
       "ambientLight",
@@ -148,24 +168,129 @@ if (!canvas || !sceneStatus || !window.BABYLON || !window.MAP_DATA || !window.bu
     );
     ambientLight.intensity = 0.9;
 
-    const map = window.MAP_DATA;
     window.buildGrayboxMap(scene, map);
-    const placeLabels = createMapLabels(map, scene, camera);
+    const placeLabels = createMapLabels(map, scene, overviewCamera);
+    const pressedKeys = new Set();
+    let showingOverview = false;
+    const lookSensitivity = 0.002;
+    const walkSpeed = 5;
+    const clearMovement = () => pressedKeys.clear();
 
-    engine.runRenderLoop(() => scene.render());
+    const updateMode = () => {
+      scene.activeCamera = showingOverview ? overviewCamera : playerCamera;
+      if (showingOverview) {
+        overviewCamera.attachControl(canvas, true);
+      } else {
+        overviewCamera.detachControl();
+      }
+      overviewButton.textContent = showingOverview ? "Return to first person" : "Review map";
+      overviewButton.setAttribute("aria-pressed", String(showingOverview));
+      mapLabels.hidden = !showingOverview;
+      ["spawnPad", "spawnPin"].forEach((name) => {
+        const marker = scene.getMeshByName(name);
+        if (marker) marker.isVisible = showingOverview;
+      });
+      if (showingOverview) {
+        controlHint.textContent = "Map review is active. Return to first person to walk around.";
+        sceneStatus.textContent = "";
+      } else {
+        controlHint.textContent = "Click the scene, then use WASD to move. Move the mouse to look; press Esc to release it.";
+        sceneStatus.textContent = "Click the scene to capture the mouse for looking around.";
+      }
+      clearMovement();
+      if (showingOverview && document.pointerLockElement === canvas) {
+        document.exitPointerLock();
+      }
+      if (showingOverview) placeLabels();
+    };
+
+    overviewButton.addEventListener("click", () => {
+      showingOverview = !showingOverview;
+      updateMode();
+    });
+
+    canvas.addEventListener("pointerdown", () => {
+      if (showingOverview) return;
+      canvas.focus({ preventScroll: true });
+      if (document.pointerLockElement !== canvas && canvas.requestPointerLock) {
+        try {
+          const request = canvas.requestPointerLock();
+          if (request && typeof request.catch === "function") {
+            request.catch(() => {
+              sceneStatus.textContent = "Mouse capture was blocked. Try clicking the scene again.";
+            });
+          }
+        } catch {
+          sceneStatus.textContent = "Mouse capture was blocked. Try clicking the scene again.";
+        }
+      }
+    });
+
+    document.addEventListener("pointerlockchange", () => {
+      if (showingOverview) return;
+      sceneStatus.textContent = document.pointerLockElement === canvas
+        ? "Mouse look is active. Press Esc to release the mouse."
+        : "Click the scene to capture the mouse for looking around.";
+      if (document.pointerLockElement !== canvas) clearMovement();
+    });
+
+    document.addEventListener("pointerlockerror", () => {
+      sceneStatus.textContent = "Mouse capture was blocked. Try clicking the scene again.";
+    });
+
+    document.addEventListener("mousemove", (event) => {
+      if (showingOverview || document.pointerLockElement !== canvas) return;
+      playerCamera.rotation.y += event.movementX * lookSensitivity;
+      playerCamera.rotation.x = BABYLON.Scalar.Clamp(
+        playerCamera.rotation.x + event.movementY * lookSensitivity,
+        -1.45,
+        1.45
+      );
+    });
+
+    const movementKeys = new Set(["w", "a", "s", "d"]);
+    document.addEventListener("keydown", (event) => {
+      const key = event.key.toLowerCase();
+      const gameplayFocused = !showingOverview &&
+        (document.pointerLockElement === canvas || document.activeElement === canvas);
+      if (!gameplayFocused || !movementKeys.has(key)) return;
+      event.preventDefault();
+      pressedKeys.add(key);
+    });
+
+    document.addEventListener("keyup", (event) => {
+      pressedKeys.delete(event.key.toLowerCase());
+    });
+
+    window.addEventListener("blur", clearMovement);
+    updateMode();
 
     const resize = () => {
       engine.resize();
-      fitOverview(map, camera, canvas);
+      fitOverview(map, overviewCamera, canvas);
       placeLabels();
     };
     resize();
-    camera.onViewMatrixChangedObservable.add(placeLabels);
+    overviewCamera.onViewMatrixChangedObservable.add(placeLabels);
     window.addEventListener("resize", resize);
     window.addEventListener("orientationchange", resize);
     if ("ResizeObserver" in window) {
       new ResizeObserver(resize).observe(canvas.parentElement);
     }
+
+    scene.onBeforeRenderObservable.add(() => {
+      if (showingOverview || pressedKeys.size === 0) return;
+      const delta = Math.min(engine.getDeltaTime() / 1000, 0.05);
+      const forward = Number(pressedKeys.has("w")) - Number(pressedKeys.has("s"));
+      const sideways = Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
+      const length = Math.hypot(forward, sideways) || 1;
+      const yaw = playerCamera.rotation.y;
+      const distance = walkSpeed * delta / length;
+      playerCamera.position.x += (Math.sin(yaw) * forward + Math.cos(yaw) * sideways) * distance;
+      playerCamera.position.z += (Math.cos(yaw) * forward - Math.sin(yaw) * sideways) * distance;
+    });
+
+    engine.runRenderLoop(() => scene.render());
   } catch (error) {
     console.error("Babylon.js scene initialization failed.", error);
     showSceneError();
