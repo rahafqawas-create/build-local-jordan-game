@@ -120,7 +120,7 @@ Use temporary primitives and test data, not final map art. Temporary multiplayer
 - [x] Task 1.2: Build a compact graybox street, room, doorway, obstacle and placeholder spawn. **Owner:** T; R supplies rough layout. **Depends:** 1.1. *(Test: the graybox is visible with clearly identified spawn and test locations.)*
 - [x] Task 1.3: Implement first-person keyboard movement and mouse look. **Owner:** T. **Depends:** 1.2. *(Test: WASD moves in the expected directions; mouse looks horizontally/vertically.)*
 - [x] Task 1.4: Add unlimited Shift running. **Owner:** T. **Depends:** 1.3. *(Test: holding Shift increases movement speed; releasing restores walking; no stamina limit.)*
-- [ ] Task 1.5: Add grounded Space jump with Babylon.js built-in gravity and landing. **Owner:** T. **Depends:** 1.3. *(Test: repeated Space in midair cannot double-jump; character lands.)*
+- [x] Task 1.5: Add grounded Space jump with Babylon.js built-in gravity and landing. **Owner:** T. **Depends:** 1.3. *(Test: repeated Space in midair cannot double-jump; character lands.)*
 - [ ] Task 1.6: Enable Babylon.js built-in solid world collisions and map boundaries. **Owner:** T. **Depends:** 1.2, 1.5. *(Test: wall/obstacle/boundary cannot be crossed; valid doorway remains passable.)*
 - [ ] Task 1.7: Add landscape mobile input with left virtual joystick and touch look. **Owner:** T; R reviews layout. **Depends:** 1.3. *(Test: on a real phone move and look simultaneously; no stuck input after release.)*
 - [ ] Task 1.8: Connect mobile run, jump and interaction input to shared gameplay actions. **Owner:** T. **Depends:** 1.4–1.7. *(Test: right-side controls generate the intended actions while moving/looking; interaction is verified fully in 1.13.)*
