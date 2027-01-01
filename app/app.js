@@ -250,17 +250,24 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
     });
 
     const movementKeys = new Set(["w", "a", "s", "d"]);
+    const shiftKeys = new Set(["shiftleft", "shiftright", "shift"]);
+    const getInputKey = (event) => {
+      if (event.code === "ShiftLeft" || event.code === "ShiftRight") {
+        return event.code.toLowerCase();
+      }
+      return event.key.toLowerCase();
+    };
     document.addEventListener("keydown", (event) => {
-      const key = event.key.toLowerCase();
+      const key = getInputKey(event);
       const gameplayFocused = !showingOverview &&
         (document.pointerLockElement === canvas || document.activeElement === canvas);
-      if (!gameplayFocused || (!movementKeys.has(key) && key !== "shift")) return;
+      if (!gameplayFocused || (!movementKeys.has(key) && !shiftKeys.has(key))) return;
       event.preventDefault();
       pressedKeys.add(key);
     });
 
     document.addEventListener("keyup", (event) => {
-      pressedKeys.delete(event.key.toLowerCase());
+      pressedKeys.delete(getInputKey(event));
     });
 
     canvas.addEventListener("blur", clearMovement);
@@ -287,7 +294,9 @@ if (!canvas || !sceneStatus || !overviewButton || !controlHint || !mapLabels ||
       const sideways = Number(pressedKeys.has("d")) - Number(pressedKeys.has("a"));
       const length = Math.hypot(forward, sideways) || 1;
       const yaw = playerCamera.rotation.y;
-      const speed = walkSpeed * (pressedKeys.has("shift") ? runSpeedMultiplier : 1);
+      const isRunning = pressedKeys.has("shift") ||
+        pressedKeys.has("shiftleft") || pressedKeys.has("shiftright");
+      const speed = walkSpeed * (isRunning ? runSpeedMultiplier : 1);
       const distance = speed * delta / length;
       playerCamera.position.x += (Math.sin(yaw) * forward + Math.cos(yaw) * sideways) * distance;
       playerCamera.position.z += (Math.cos(yaw) * forward - Math.sin(yaw) * sideways) * distance;
